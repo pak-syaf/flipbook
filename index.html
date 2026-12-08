@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Written English — Class Anthology A4 Flipbook | STKIP Al Hikmah Surabaya</title>
+  
+  <!-- Google Fonts: Fredoka, Playfair Display, Crimson Pro, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Load Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              posterDisplay: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
+              serifDisplay: ['"Playfair Display"', 'Georgia', 'serif'],
+              serifBody: ['"Crimson Pro"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              ivory: '#FAF8F5',
+              paperEdge: '#EFECE6',
+              navyDeep: '#0B1D4D',
+              navyDark: '#0F172A',
+              terracotta: '#D97706',
+              terracottaDark: '#B45309',
+              sage: '#15803D',
+              posterSky: '#DBEAFE',
+              posterCream: '#FEF3C7',
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --page-bg: #FAF8F5;
+      --spine-shadow: rgba(15, 23, 42, 0.22);
+    }
+
+    body {
+      background-color: #161E2E;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Paper Texture Overlay */
+    .paper-surface {
+      background-color: #FFFFFF;
+      background-image: 
+        radial-gradient(rgba(11, 29, 77, 0.025) 1px, transparent 0),
+        linear-gradient(to right, rgba(0,0,0,0.03) 0%, rgba(255,255,255,0.5) 8%, rgba(255,255,255,0) 92%, rgba(0,0,0,0.04) 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Illustrated Poster Brush Highlight Behind Titles */
+    .brush-highlight-sky {
+      background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 0.95) 2.4%, rgba(224, 242, 254, 0.85) 5.8%, rgba(186, 230, 253, 0.92) 93%, rgba(224, 242, 254, 0.7) 98%, rgba(186, 230, 253, 0) 100%);
+      padding: 2px 14px;
+      border-radius: 12px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .brush-highlight-emerald {
+      background: linear-gradient(104deg, rgba(167, 243, 208, 0) 0.9%, rgba(167, 243, 208, 0.95) 2.4%, rgba(209, 250, 229, 0.85) 5.8%, rgba(167, 243, 208, 0.92) 93%, rgba(209, 250, 229, 0.7) 98%, rgba(167, 243, 208, 0) 100%);
+      padding: 2px 14px;
+      border-radius: 12px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .poster-footer-ribbon {
+      background: linear-gradient(100deg, rgba(254, 243, 199, 0.35) 0%, #FEF3C7 10%, #FDE68A 50%, #FEF3C7 90%, rgba(254, 243, 199, 0.35) 100%);
+      border-radius: 14px;
+    }
+
+    /* Spine Crease Lighting */
+    .spine-left-page::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      background: linear-gradient(to left, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.04) 45%, transparent);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .spine-right-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 34px;
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.22), rgba(15, 23, 42, 0.05) 45%, transparent);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* 3D Flipbook Stage */
+    .book-viewport {
+      perspective: 2400px;
+      perspective-origin: 50% 48%;
+    }
+
+    .book-stage {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* A4 Aspect Ratio Enforcement (210 : 297) */
+    .a4-page {
+      aspect-ratio: 210 / 297;
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 3D Animated Flip Sheet */
+    .flip-sheet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      transform-origin: left center;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Single Page Flip Animation (Mobile / Single View) */
+    @keyframes singleFlipNext {
+      0% { transform: perspective(1800px) rotateY(0deg); opacity: 1; }
+      45% { transform: perspective(1800px) rotateY(-85deg) scale(0.97); opacity: 0.5; }
+      55% { transform: perspective(1800px) rotateY(85deg) scale(0.97); opacity: 0.5; }
+      100% { transform: perspective(1800px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes singleFlipPrev {
+      0% { transform: perspective(1800px) rotateY(0deg); opacity: 1; }
+      45% { transform: perspective(1800px) rotateY(85deg) scale(0.97); opacity: 0.5; }
+      55% { transform: perspective(1800px) rotateY(-85deg) scale(0.97); opacity: 0.5; }
+      100% { transform: perspective(1800px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .animate-single-next {
+      animation: singleFlipNext 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .animate-single-prev {
+      animation: singleFlipPrev 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Hover Page Corner Curl Effect */
+    .corner-curl-right {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, transparent 48%, rgba(30, 41, 59, 0.14) 50%, #EFECE6 53%, #FFFFFF 100%);
+      box-shadow: -3px -3px 8px rgba(0,0,0,0.08);
+      border-top-left-radius: 6px;
+      cursor: pointer;
+      transition: width 0.25s ease, height 0.25s ease;
+      z-index: 30;
+    }
+
+    .corner-curl-right:hover {
+      width: 62px;
+      height: 62px;
+    }
+
+    .corner-curl-left {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(225deg, transparent 48%, rgba(30, 41, 59, 0.14) 50%, #EFECE6 53%, #FFFFFF 100%);
+      box-shadow: 3px -3px 8px rgba(0,0,0,0.08);
+      border-top-right-radius: 6px;
+      cursor: pointer;
+      transition: width 0.25s ease, height 0.25s ease;
+      z-index: 30;
+    }
+
+    .corner-curl-left:hover {
+      width: 62px;
+      height: 62px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Editable Fields Styling */
+    .edit-mode [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 2px 6px;
+    }
+
+    .edit-mode [contenteditable="true"]:hover {
+      border-color: #D97706;
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .edit-mode [contenteditable="true"]:focus {
+      border: 1.5px solid #D97706;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    [contenteditable="true"]:empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-style: italic;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Preview / Published Mode Clean Styling */
+    .preview-mode [contenteditable="true"] {
+      border: 1px solid transparent !important;
+      background-color: transparent !important;
+      padding: 1px 0;
+      pointer-events: none;
+    }
+
+    .preview-mode .edit-only-ui {
+      display: none !important;
+    }
+
+    /* Photo Dropzone Styling */
+    .photo-slot {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .edit-mode .photo-slot {
+      cursor: pointer;
+    }
+
+    .photo-slot.drag-over {
+      border-color: #D97706 !important;
+      background-color: rgba(217, 119, 6, 0.12) !important;
+      transform: scale(0.99);
+    }
+
+    .photo-slot:hover .photo-overlay-actions {
+      opacity: 1;
+    }
+
+    .book-stack-shadow {
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.55),
+        4px 0 0 #E2DDD5,
+        7px 0 0 #CBC4B8,
+        -4px 0 0 #E2DDD5,
+        -7px 0 0 #CBC4B8;
+    }
+
+    .clean-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+
+    /* Print / Full Class A4 Book PDF Export Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #app-header,
+      #bottom-controls,
+      #interactive-stage-wrapper,
+      #toast-container,
+      #roster-modal,
+      #guide-modal,
+      #reset-modal,
+      .edit-only-ui,
+      .corner-curl-left,
+      .corner-curl-right {
+        display: none !important;
+      }
+
+      #print-all-pages {
+        display: block !important;
+      }
+
+      .print-page-wrapper {
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+        position: relative;
+        box-shadow: none !important;
+      }
+
+      .print-page-wrapper:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      [contenteditable="true"] {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none edit-mode" id="app-body">
+
+  <!-- Top Collaborative Class Anthology Studio Toolbar -->
+  <header id="app-header" class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-700/80 text-white px-3 sm:px-5 py-2 shadow-lg">
+    <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Left: Anthology Brand & Contributor Count -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="jumpToPage(1)" title="Back to Front Cover" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-md shadow-amber-900/40 shrink-0 hover:scale-105 transition">
+          <i class="fa-solid fa-book-atlas text-white text-base"></i>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serifDisplay font-bold text-sm sm:text-base tracking-wide text-amber-50">
+              BWE Class Anthology <span class="text-amber-400">A4 Flipbook</span>
+            </h1>
+            <span id="save-badge" class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-cloud-check text-[9px]"></i> <span id="save-text">Saving...</span>
+            </span>
+          </div>
+          <p class="text-[10.5px] text-slate-400 hidden xl:block">
+            STKIP Al Hikmah Surabaya • Lecturer: Dr. Ahmad Syafi'i, M.Pd. • <span id="header-roster-summary" class="text-amber-300 font-medium">2 Students (15 Pages)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Center-Left: Student Roster Manager & Quick-Jump Selector -->
+      <div class="flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+        <button onclick="openRosterModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Manage Students</span>
+          <span id="roster-count-pill" class="px-1.5 py-0.2 rounded-full bg-indigo-900/80 text-[10px] font-bold">2</span>
+        </button>
+
+        <div class="relative flex items-center">
+          <i class="fa-solid fa-user-graduate text-amber-400 text-xs ml-2 mr-1.5 pointer-events-none"></i>
+          <select id="student-quick-jump" onchange="handleQuickJumpStudent(this.value)" aria-label="Jump to Student" class="bg-slate-900/90 text-slate-100 text-xs font-medium rounded-lg border border-slate-700 px-2 py-1.5 pr-6 focus:outline-none focus:border-amber-500 max-w-[165px] sm:max-w-[210px] truncate"><option value="2">📑 Daftar Isi (Table of Contents)</option><option value="3">👤 1. Siti Aisyah (Hal. 3–8)</option><option value="9">👤 2. Muhammad Rizky (Hal. 9–14)</option></select>
+        </div>
+
+        <button onclick="jumpToPage(2)" title="Open Table of Contents (Daftar Isi)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700/80 hover:bg-slate-600 text-amber-200 transition hidden sm:flex items-center gap-1">
+          <i class="fa-solid fa-list-ol"></i>
+          <span>TOC</span>
+        </button>
+      </div>
+
+      <!-- Center-Right: Mode Edit vs Mode Publikasi Toggle -->
+      <div id="mode-toggle-group" class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700">
+        <button id="btn-mode-edit" onclick="setMode('edit')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-600 text-white shadow">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Mode Edit</span>
+        </button>
+        <button id="btn-mode-preview" onclick="setMode('preview')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+          <i class="fa-solid fa-book-open-reader"></i>
+          <span>Mode Publikasi</span>
+        </button>
+      </div>
+
+      <!-- Right: Student Guide, Download Flipbook & Print A4 Book -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openGuideModal()" title="Buka Petunjuk Penggunaan Mahasiswa" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-md shadow-sky-950/40 transition">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>Petunjuk</span>
+        </button>
+
+        <button onclick="publishStandaloneHTML()" title="Unduh Flipbook Interaktif (.html)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white shadow-md shadow-amber-950/50 transition">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Unduh Flipbook</span>
+        </button>
+
+        <button onclick="exportToPDF()" title="Unduh PDF / Cetak Buku A4 Lengkap" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/50 transition">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span class="hidden sm:inline">Unduh PDF / Cetak</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3D Flipbook Interactive Stage -->
+  <main id="interactive-stage-wrapper" class="flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-3 sm:py-5 relative overflow-hidden">
+    
+    <!-- Context Helper Bar -->
+    <div id="context-helper-bar" class="edit-only-ui mb-2.5 px-3.5 py-1 rounded-full bg-slate-800/85 border border-slate-700/80 text-slate-300 text-[11px] flex flex-wrap items-center justify-center gap-2 shadow-sm">
+      <span class="inline-flex items-center gap-1 text-amber-300 font-semibold">
+        <i class="fa-solid fa-book-open"></i> Panduan Cepat:
+      </span>
+      <span>Pilih nama Anda di atas (atau klik <strong>Manage Students</strong> untuk menambah nama), lalu isi 3 hal. Descriptive &amp; 3 hal. Narrative.</span>
+      <button onclick="openGuideModal()" class="text-sky-300 hover:text-sky-200 underline font-semibold ml-1">
+        Baca Petunjuk Lengkap
+      </button>
+    </div>
+
+    <!-- Book Viewport & Side Navigation Arrows -->
+    <div class="relative w-full max-w-6xl flex items-center justify-center my-auto">
+      
+      <!-- Left Floating Flip Button -->
+      <button id="side-prev-btn" onclick="prevPage()" aria-label="Previous Page" class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-slate-800/90 hover:bg-amber-600 text-white border border-slate-600/70 shadow-xl transition-all duration-200 mr-4 shrink-0 disabled:opacity-30 disabled:pointer-events-none z-40">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <!-- 3D Book Container -->
+      <div id="book-viewport" class="book-viewport flex items-center justify-center w-full">
+        <div id="book-stage" class="book-stage flex items-center justify-center transition-transform duration-300">
+          <div id="book-spread-container" class="relative flex items-stretch justify-center rounded-md book-stack-shadow overflow-hidden transition-all duration-300" style="width: 934px; transform: rotateY(0deg) scale(1); opacity: 1;">
+            <div style="width:467px">
+        <div class="a4-page paper-surface spine-left-page shadow-inner select-text" data-page="2">
+          
+          <div class="h-full flex flex-col justify-between p-5 sm:p-6 paper-surface">
+            <div class="flex-1 flex flex-col min-h-0">
+              <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2 mb-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700 block">Class Anthology Directory</span>
+                  <h3 class="font-serifDisplay text-lg font-extrabold text-slate-900">Table of Contents (Daftar Isi)</h3>
+                </div>
+                <button onclick="openRosterModal()" class="edit-only-ui px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold shadow-sm transition">
+                  <i class="fa-solid fa-user-plus mr-1"></i> + Student
+                </button>
+              </div>
+
+              <p class="text-[10.5px] text-slate-600 mb-2.5">
+                Click any student entry below to jump directly to their 6-page portfolio (3 pages of <strong>Descriptive Text</strong> + 3 pages of <strong>Narrative Text</strong>).
+              </p>
+
+              <!-- Scrollable Student Directory List -->
+              <div class="flex-1 overflow-y-auto clean-scroll space-y-2 pr-1">
+                
+            <div onclick="jumpToPage(3)" class="group cursor-pointer p-2 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 shadow-sm transition flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-amber-400/50">
+                  <span>1</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <p class="text-xs font-bold text-slate-900 truncate group-hover:text-amber-800">Siti Aisyah</p>
+                    <span class="text-[9.5px] text-slate-500 font-mono">(2026110014)</span>
+                  </div>
+                  <p class="text-[9.5px] text-slate-600 truncate">
+                    <span class="text-amber-700 font-semibold">[Place]</span> Tugu Pahlawan Surabaya: The Towering Monument of Courage • 
+                    <span class="text-emerald-700 font-semibold">[Legend]</span> The Legend of Sura and Baya: Birth of a Fearless City
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800">
+                  376w
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800 group-hover:bg-amber-600 text-white text-[9.5px] font-bold transition">
+                  p. 3–8
+                </span>
+              </div>
+            </div>
+          
+            <div onclick="jumpToPage(9)" class="group cursor-pointer p-2 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 shadow-sm transition flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-amber-400/50">
+                  <span>2</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <p class="text-xs font-bold text-slate-900 truncate group-hover:text-amber-800">Muhammad Rizky</p>
+                    <span class="text-[9.5px] text-slate-500 font-mono">(2026110029)</span>
+                  </div>
+                  <p class="text-[9.5px] text-slate-600 truncate">
+                    <span class="text-amber-700 font-semibold">[Object]</span> My Grandfather's Vintage Typewriter: A Keeper of Timeless Stories • 
+                    <span class="text-emerald-700 font-semibold">[Fable]</span> The Wise Mouse Deer and the Greedy Crocodiles
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800">
+                  344w
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800 group-hover:bg-amber-600 text-white text-[9.5px] font-bold transition">
+                  p. 9–14
+                </span>
+              </div>
+            </div>
+          
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-200 pt-1.5 mt-2">
+              <span>STKIP AL HIKMAH SURABAYA</span>
+              <span class="font-bold text-slate-600">Page 2</span>
+            </div>
+          </div>
+        
+          <div onclick="prevPage()" title="Previous Page" class="corner-curl-left edit-only-ui"></div>
+        </div>
+      </div>
+            <div style="width:467px">
+        <div class="a4-page paper-surface spine-right-page shadow-inner select-text" data-page="3">
+          
+            <div class="h-full flex flex-col justify-between p-4 sm:p-5 paper-surface">
+              <div>
+                
+          <div class="flex items-center justify-between gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl mb-2.5 shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded-full border border-amber-400 overflow-hidden shrink-0 bg-slate-800">
+                
+        <div onclick="triggerPhotoUpload(0, 'studentPhoto')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 0, 'studentPhoto')" class="photo-slot rounded-full aspect-square border-2 border-dashed border-slate-300 hover:border-amber-500 bg-amber-50/40 hover:bg-amber-50/80 flex flex-col items-center justify-center text-center p-2 transition">
+          <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-1 text-xs shadow-sm">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <p class="text-[10.5px] font-bold text-slate-700 leading-tight"></p>
+          
+        </div>
+      
+              </div>
+              <div class="min-w-0 flex items-center gap-1.5">
+                <span contenteditable="true" data-stu-idx="0" data-stu-field="studentName" data-placeholder="Nama Mahasiswa..." oninput="handleStudentInput(this)" class="text-[11px] font-bold text-amber-300 truncate !bg-white/10 !text-amber-200">Siti Aisyah</span>
+                <span class="text-slate-500 text-[10px]">•</span>
+                <span contenteditable="true" data-stu-idx="0" data-stu-field="studentNim" data-placeholder="NIM..." oninput="handleStudentInput(this)" class="text-[10px] text-slate-300 font-mono !bg-white/10 !text-slate-200">2026110014</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="exportStudentPDF(0)" title="Unduh 6 halaman mahasiswa ini (PDF / Cetak)" class="edit-only-ui px-2 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30 text-[9px] font-semibold">
+                <i class="fa-solid fa-download"></i> Unduh
+              </button>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300">
+                Desc 1/3
+              </span>
+            </div>
+          </div>
+        
+                <div class="flex items-center justify-between border-b-2 border-amber-600/80 pb-1.5 mb-2">
+                  <div>
+                    <span class="text-[9.5px] font-bold uppercase tracking-widest text-amber-700 block">Part I • Descriptive Text (1 of 3)</span>
+                    <h3 class="font-serifDisplay text-sm font-extrabold text-slate-900">Identification &amp; Main Visual</h3>
+                  </div>
+                  <div class="flex items-center gap-1 bg-amber-100/80 p-0.5 rounded-lg border border-amber-300/70">
+                    
+                      <button type="button" onclick="setStudentCategory(0, 'descCategory', 'Place')" class="px-2 py-0.5 rounded text-[9.5px] font-bold transition bg-amber-600 text-white shadow-sm">
+                        Place
+                      </button>
+                    
+                      <button type="button" onclick="setStudentCategory(0, 'descCategory', 'Person')" class="px-2 py-0.5 rounded text-[9.5px] font-bold transition text-amber-900 hover:bg-amber-200/60">
+                        Person
+                      </button>
+                    
+                      <button type="button" onclick="setStudentCategory(0, 'descCategory', 'Object')" class="px-2 py-0.5 rounded text-[9.5px] font-bold transition text-amber-900 hover:bg-amber-200/60">
+                        Object
+                      </button>
+                    
+                  </div>
+                </div>
+
+                <div class="mb-2">
+                  <h2 contenteditable="true" data-stu-idx="0" data-stu-field="descTitle" data-placeholder="Title describing your place..." oninput="handleStudentInput(this)" class="font-serifDisplay text-base font-bold text-slate-900 leading-snug"><br></h2>
+                </div>
+
+                <div class="mb-2">
+                  
+        <div onclick="triggerPhotoUpload(0, 'descMainPhoto')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 0, 'descMainPhoto')" class="photo-slot rounded-xl w-full h-36 sm:h-40 border-2 border-dashed border-slate-300 hover:border-amber-500 bg-amber-50/40 hover:bg-amber-50/80 flex flex-col items-center justify-center text-center p-2 transition">
+          <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-1 text-xs shadow-sm">
+            <i class="fa-solid fa-camera-retro"></i>
+          </div>
+          <p class="text-[10.5px] font-bold text-slate-700 leading-tight">Main Photo (Place)</p>
+          <p class="text-[9px] text-slate-500 mt-0.5 leading-tight edit-only-ui">Foto Tempat, Orang, atau Benda Utama</p>
+        </div>
+      
+                  <p contenteditable="true" data-stu-idx="0" data-stu-field="descMainCaption" data-placeholder="Photo caption (e.g., Figure 1.1: Front view)..." oninput="handleStudentInput(this)" class="text-[9.5px] italic text-slate-500 mt-0.5 text-center">Figure 1.1: The iconic 41.15-meter obelisk of Tugu Pahlawan rising above central Surabaya.</p>
+                </div>
+
+                <div class="bg-white/85 rounded-xl p-2.5 border border-slate-200 shadow-sm">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-700">
+                      1. Identification (Simple Present Tense)
+                    </span>
+                    <span class="text-[9px] text-slate-400">Who / What / Where</span>
+                  </div>
+                  <div contenteditable="true" data-stu-idx="0" data-stu-field="descIdentification" data-placeholder="Introduce the person, place, or object you are describing. Mention its name, location/origin, and why it is notable..." oninput="handleStudentInput(this)" class="font-serifBody text-[11.5px] leading-relaxed text-slate-800 min-h-[100px] max-h-[125px] overflow-y-auto clean-scroll">Tugu Pahlawan, or the Heroes Monument, is the most iconic historical landmark located in the heart of Surabaya, East Java. Built to commemorate the brave Indonesian freedom fighters who fell during the Battle of November 10, 1945, this majestic monument stands proudly inside a lush green park that attracts students, historians, and families every single day.</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                <button onclick="jumpToPage(2)" class="hover:text-amber-700"><i class="fa-solid fa-list-ol mr-1"></i>TOC</button>
+                <span class="font-bold text-slate-600">Page 3 of 15</span>
+              </div>
+            </div>
+          
+          <div onclick="nextPage()" title="Next Page" class="corner-curl-right edit-only-ui"></div>
+        </div>
+      </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Flip Button -->
+      <button id="side-next-btn" onclick="nextPage()" aria-label="Next Page" class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-slate-800/90 hover:bg-amber-600 text-white border border-slate-600/70 shadow-xl transition-all duration-200 ml-4 shrink-0 disabled:opacity-30 disabled:pointer-events-none z-40">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Bottom Page Scrubber & Chapter Navigation Strip -->
+  <footer id="bottom-controls" class="bg-slate-900/95 backdrop-blur-md border-t border-slate-700/80 text-white px-3 sm:px-6 py-2 z-50">
+    <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      
+      <!-- Prev / Next & Page Indicator -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="footer-prev-btn" onclick="prevPage()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition">
+          <i class="fa-solid fa-arrow-left"></i> Prev
+        </button>
+        <div id="page-indicator" class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-amber-300 min-w-[155px] text-center">Pages 2–3 of 15</div>
+        <button id="footer-next-btn" onclick="nextPage()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-xs font-semibold flex items-center gap-1.5 shadow transition">
+          Next <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Dynamic Page & Student Section Scrubber -->
+      <div id="thumbnail-bar" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+        <button onclick="jumpToPage(1)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700">
+          Cover
+        </button>
+      
+        <button onclick="jumpToPage(2)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 bg-amber-600 text-white border-amber-400">
+          2. TOC
+        </button>
+      
+          <button onclick="jumpToPage(3)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 bg-indigo-600 text-white border-indigo-400 shadow-sm">
+            1. Siti (p.3–8)
+          </button>
+        
+          <button onclick="jumpToPage(9)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 bg-slate-800/90 text-indigo-200 border-indigo-900/60 hover:bg-slate-700">
+            2. Muhammad (p.9–14)
+          </button>
+        
+        <button onclick="jumpToPage(15)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700">
+          Back (15)
+        </button>
+      </div>
+
+      <!-- Live Class Anthology Metrics Pill -->
+      <div class="hidden xl:flex items-center gap-2.5 text-[11px] text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0">
+        <span><i class="fa-solid fa-users text-indigo-400 mr-1"></i><strong id="footer-student-count" class="text-white">2</strong> Students</span>
+        <span class="text-slate-600">|</span>
+        <span><i class="fa-solid fa-file-lines text-amber-400 mr-1"></i><strong id="footer-total-pages" class="text-amber-300">15</strong> Pages</span>
+        <span class="text-slate-600">|</span>
+        <span><strong id="footer-total-words" class="text-emerald-400">720</strong> words</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Input for Image File Uploads -->
+  <input type="file" id="global-photo-input" accept="image/*" class="hidden">
+
+  <!-- Hidden Container Used Exclusively for Sequential Full-Book A4 PDF Printing -->
+  <div id="print-all-pages" class="hidden"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-16 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Manage Students Modal -->
+  <div id="roster-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 text-slate-800 overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-users-rectangle"></i>
+          </div>
+          <div>
+            <h3 class="font-serifDisplay text-lg font-bold text-white">Daftar Mahasiswa &amp; Unduh Karya</h3>
+            <p class="text-xs text-slate-400">Setiap mahasiswa otomatis mendapat 6 halaman A4 (3 Descriptive + 3 Narrative)</p>
+          </div>
+        </div>
+        <button onclick="closeRosterModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Add New Student Form Bar -->
+      <div class="p-4 bg-amber-50/80 border-b border-amber-200/80">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+          <i class="fa-solid fa-user-plus text-amber-600 mr-1"></i> Tambah Mahasiswa Baru ke Flipbook Kelas
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="new-student-name" placeholder="Nama Lengkap Mahasiswa (e.g., Ahmad Fauzi)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-amber-600 bg-white">
+          <input type="text" id="new-student-nim" placeholder="NIM (e.g., 2026110055)" class="sm:w-44 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-amber-600 bg-white">
+          <button onclick="addNewStudentFromForm()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition shrink-0">
+            <i class="fa-solid fa-plus"></i> Tambah (+6 Hal)
+          </button>
+        </div>
+      </div>
+
+      <!-- Student List Container -->
+      <div id="roster-list-container" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50">
+        <!-- Populated dynamically via renderRosterModalList() -->
+      </div>
+
+      <!-- Download & Class Tools Footer -->
+      <div class="p-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="publishStandaloneHTML()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-download"></i> Unduh Flipbook Kelas (.html)
+          </button>
+          <button onclick="exportToPDF()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-file-pdf"></i> Unduh PDF Lengkap
+          </button>
+          <button onclick="confirmClearAllToFreshClass()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-eraser"></i> Kosongkan untuk Kelas Baru
+          </button>
+        </div>
+
+        <button onclick="closeRosterModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+          Selesai &amp; Kembali ke Buku
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-slate-800">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="font-serifDisplay text-xl font-bold text-slate-900 mb-2">Kosongkan Data &amp; Mulai Kelas Baru?</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        Tindakan ini akan menghapus contoh mahasiswa saat ini dan menyiapkan 1 slot mahasiswa kosong yang siap diisi oleh kelas Anda.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Batal
+        </button>
+        <button onclick="executeClearAllToFreshClass()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow transition">
+          Ya, Kosongkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Student Guide Modal (Petunjuk Penggunaan Flipbook) -->
+  <div id="guide-modal" class="fixed inset-0 z-[105] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 text-slate-800 overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center text-lg shadow text-white">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <div>
+            <h3 class="font-serifDisplay text-lg font-bold text-white">Petunjuk Penggunaan Flipbook Mahasiswa</h3>
+            <p class="text-xs text-sky-200">Basic Written English • STKIP Al Hikmah Surabaya</p>
+          </div>
+        </div>
+        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Guide Body Content -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-[13px] leading-relaxed bg-slate-50">
+        
+        <!-- Struktur Buku -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs"><i class="fa-solid fa-layer-group"></i></span>
+            1. Struktur Halaman Buku Kelas
+          </h4>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-5">
+            <li><strong>Halaman 1:</strong> Sampul Depan Antologi Kelas (<em>Front Cover</em>).</li>
+            <li><strong>Halaman 2:</strong> Daftar Isi Interaktif (<em>Table of Contents</em>) — klik nama Anda untuk langsung menuju halaman karya Anda.</li>
+            <li><strong>6 Halaman Khusus per Mahasiswa:</strong> Terdiri dari <strong>3 halaman Descriptive Text</strong> (Tempat/Orang/Benda) dan <strong>3 halaman Narrative Text</strong> (Legenda/Mitos/Fabel).</li>
+            <li><strong>Halaman Terakhir:</strong> Sampul Belakang &amp; Rekapitulasi Kelas.</li>
+          </ul>
+        </div>
+
+        <!-- Langkah Mengisi -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs"><i class="fa-solid fa-pen-nib"></i></span>
+            2. Langkah-Langkah Mengisi Karya Anda
+          </h4>
+          <ol class="space-y-2 text-slate-700 list-decimal pl-5">
+            <li><strong>Pastikan di Mode Edit:</strong> Pastikan tombol <strong>Mode Edit</strong> di bagian atas aktif (berwarna oranye).</li>
+            <li><strong>Pilih atau Tambah Nama Anda:</strong> Pilih nama Anda pada menu <em>dropdown</em> di atas, atau klik tombol <strong>Manage Students</strong> untuk menambahkan Nama &amp; NIM baru (+6 halaman otomatis).</li>
+            <li><strong>Unggah Foto Profil &amp; Cek Identitas:</strong> Klik lingkaran foto di pojok kiri atas halaman Anda untuk mengunggah foto diri, lalu pastikan Nama dan NIM sudah benar.</li>
+            <li><strong>Isi 3 Halaman Descriptive Text:</strong>
+              <ul class="list-disc pl-5 mt-1 text-slate-600 space-y-0.5">
+                <li><em>Halaman 1:</em> Pilih kategori (<strong>Place / Person / Object</strong>), unggah foto utama, lalu tulis bagian <strong>Identification</strong> (<em>Simple Present Tense</em>).</li>
+                <li><em>Halaman 2:</em> Unggah 2 foto detail pendukung, tulis rincian objek/suasana, dan catat kata sifat (<em>Adjectives</em>).</li>
+                <li><em>Halaman 3:</em> Unggah foto suasana keseluruhan, tulis kesan akhir, dan centang daftar periksa (<em>Self-Check</em>).</li>
+              </ul>
+            </li>
+            <li><strong>Isi 3 Halaman Narrative Text:</strong>
+              <ul class="list-disc pl-5 mt-1 text-slate-600 space-y-0.5">
+                <li><em>Halaman 4:</em> Pilih sub-genre (<strong>Legend / Myth / Fable</strong>), unggah ilustrasi cerita, tulis judul dan <strong>Orientation</strong> (<em>Simple Past Tense</em>).</li>
+                <li><em>Halaman 5:</em> Unggah 2 ilustrasi konflik &amp; klimaks cerita, ceritakan masalah utama, dan isi bank kata kerja lampau.</li>
+                <li><em>Halaman 6:</em> Unggah ilustrasi akhir cerita, tuliskan <strong>Resolution</strong> dan <strong>Moral Value (Amanat)</strong>.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Navigasi & Unduh -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-download"></i></span>
+            3. Menyimpan &amp; Mengunduh Hasil Karya
+          </h4>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-slate-700">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900"><i class="fa-solid fa-cloud-check text-emerald-600 mr-1"></i> Simpan Otomatis</p>
+              <p class="text-[11.5px] text-slate-600 mt-0.5">Semua teks dan foto tersimpan otomatis di browser Anda setiap kali mengetik.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900"><i class="fa-solid fa-book-open text-amber-600 mr-1"></i> Membalik Halaman</p>
+              <p class="text-[11.5px] text-slate-600 mt-0.5">Klik tombol <strong>Prev / Next</strong>, klik sudut lipatan bawah halaman, atau gunakan tombol panah keyboard.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900"><i class="fa-solid fa-user-check text-indigo-600 mr-1"></i> Unduh Karya Pribadi</p>
+              <p class="text-[11.5px] text-slate-600 mt-0.5">Klik tombol <strong>Unduh</strong> di baris nama Anda untuk mencetak/menyimpan 6 halaman karya Anda saja ke PDF.</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900"><i class="fa-solid fa-file-pdf text-emerald-600 mr-1"></i> Unduh Buku Kelas Lengkap</p>
+              <p class="text-[11.5px] text-slate-600 mt-0.5">Gunakan <strong>Unduh Flipbook</strong> (.html interaktif) atau <strong>Unduh PDF / Cetak</strong> untuk seluruh buku A4.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between">
+        <span class="text-[11px] text-slate-500">Tip: Klik tombol <strong>Petunjuk</strong> di bagian atas kapan saja untuk membuka panduan ini kembali.</span>
+        <button onclick="closeGuideModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition">
+          Mengerti &amp; Mulai Mengisi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. MULTI-STUDENT CLASS ANTHOLOGY DATA ARCHITECTURE
+     *************************************************************************/
+    const STORAGE_KEY = 'stkip_alhikmah_bwe_class_anthology_v3';
+
+    // Detect if this HTML file was exported as a standalone Published Flipbook
+    const EMBEDDED_PUBLISHED_DATA = window.__PUBLISHED_ANTHOLOGY_DATA__ || null;
+    const IS_STANDALONE_PUBLISHED = Boolean(EMBEDDED_PUBLISHED_DATA);
+
+    // Rich Illustrated SVG Data URL representing the Mountain Lake Family Scene from reference image_36b37d.jpg
+    const SAMPLE_MOUNTAIN_SCENE_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="55%" stop-color="#60A5FA"/>
+            <stop offset="100%" stop-color="#DBEAFE"/>
+          </linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284C7"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+          <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1E293B"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#sky)"/>
+        <!-- Fluffy Clouds -->
+        <g fill="#FFFFFF" opacity="0.9">
+          <circle cx="150" cy="75" r="28"/><circle cx="180" cy="68" r="34"/><circle cx="215" cy="78" r="24"/>
+          <circle cx="560" cy="60" r="24"/><circle cx="590" cy="54" r="30"/><circle cx="622" cy="65" r="22"/>
+        </g>
+        <!-- Snow-Covered Mountains -->
+        <polygon points="220,255 430,48 640,255" fill="url(#mtn)"/>
+        <polygon points="370,255 550,82 750,255" fill="#334155"/>
+        <!-- Snow Caps -->
+        <polygon points="430,48 380,104 405,112 430,92 452,115 480,103" fill="#F8FAFC"/>
+        <polygon points="550,82 512,124 534,130 552,114 574,132 592,122" fill="#F8FAFC"/>
+        <!-- Forested Foothills -->
+        <path d="M0,250 Q200,190 420,245 T800,225 L800,295 L0,295 Z" fill="#15803D"/>
+        <!-- Clear Blue Lake -->
+        <rect x="0" y="268" width="800" height="115" fill="url(#lake)"/>
+        <ellipse cx="520" cy="312" rx="46" ry="9" fill="#166534"/>
+        <ellipse cx="460" cy="335" rx="95" ry="4" fill="#BAE6FD" opacity="0.55"/>
+        <!-- Pine Trees Left -->
+        <g fill="#14532D">
+          <polygon points="35,280 65,155 95,280"/>
+          <polygon points="75,285 110,135 145,285"/>
+          <polygon points="120,290 148,180 176,290"/>
+        </g>
+        <!-- Wooden Trail Signboard on Right -->
+        <rect x="655" y="135" width="12" height="235" rx="3" fill="#78350F"/>
+        <g font-family="sans-serif" font-weight="bold" font-size="13" fill="#FEF3C7">
+          <rect x="615" y="145" width="135" height="26" rx="4" fill="#92400E"/>
+          <text x="626" y="162">Lake View →</text>
+          <rect x="615" y="177" width="135" height="26" rx="4" fill="#78350F"/>
+          <text x="626" y="194">Walking Trail →</text>
+          <rect x="615" y="209" width="135" height="26" rx="4" fill="#92400E"/>
+          <text x="626" y="226">Picnic Area →</text>
+          <rect x="615" y="241" width="135" height="26" rx="4" fill="#78350F"/>
+          <text x="626" y="258">Restrooms →</text>
+        </g>
+        <!-- Wooden Railing & Foreground Grass -->
+        <rect x="0" y="365" width="800" height="85" fill="#166534"/>
+        <rect x="0" y="345" width="620" height="10" fill="#92400E"/>
+        <rect x="80" y="345" width="12" height="45" fill="#78350F"/>
+        <rect x="290" y="345" width="12" height="45" fill="#78350F"/>
+        <rect x="500" y="345" width="12" height="45" fill="#78350F"/>
+        <!-- Family Characters (Father pointing, Daughter with binoculars, Mother with map) -->
+        <!-- Father -->
+        <circle cx="215" cy="242" r="20" fill="#FDBA74"/>
+        <path d="M198,236 Q215,216 233,238" fill="#1E293B"/>
+        <rect x="190" y="264" width="50" height="88" rx="14" fill="#1D4ED8"/>
+        <line x1="238" y1="276" x2="318" y2="235" stroke="#1D4ED8" stroke-width="14" stroke-linecap="round"/>
+        <rect x="172" y="266" width="22" height="65" rx="9" fill="#0F172A"/>
+        <!-- Daughter -->
+        <circle cx="285" cy="285" r="16" fill="#FDBA74"/>
+        <rect x="268" y="302" width="36" height="62" rx="11" fill="#EC4899"/>
+        <rect x="298" y="280" width="18" height="10" rx="3" fill="#1E293B"/>
+        <!-- Mother -->
+        <circle cx="368" cy="252" r="18" fill="#FDBA74"/>
+        <path d="M350,245 Q368,225 388,245" fill="#D6D3D1"/>
+        <rect x="345" y="272" width="46" height="82" rx="13" fill="#7E22CE"/>
+        <polygon points="348,312 404,302 412,332 354,340" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+        <!-- Stone Wall & Blue Water Bottle -->
+        <rect x="615" y="352" width="165" height="45" rx="6" fill="#94A3B8"/>
+        <rect x="708" y="318" width="18" height="34" rx="5" fill="#0369A1"/>
+        <rect x="712" y="311" width="10" height="7" rx="2" fill="#0F172A"/>
+      </svg>
+    `);
+
+    function createBlankStudent(name = "", nim = "") {
+      return {
+        id: 'stu_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+        studentName: name,
+        studentNim: nim,
+        studentPhoto: "",
+
+        // Descriptive Text (3 Pages per student)
+        descCategory: "Place", // Place | Person | Object
+        descTitle: "Describe the Scene",
+        descMainPhoto: "",
+        descMainCaption: "",
+        descIdentification: "",
+
+        descDetailPhoto1: "",
+        descDetailCaption1: "",
+        descDetailPhoto2: "",
+        descDetailCaption2: "",
+        descBodyPart1: "",
+        descVocabBank: "sunny, pleasant, clear blue, snow-covered, peaceful, relaxing, comfortable, nearby",
+
+        descFeaturePhoto: "",
+        descFeatureCaption: "",
+        descBodyPart2: "",
+        descCheckIdent: true,
+        descCheckAdj: true,
+        descCheckTense: true,
+
+        // Narrative Text (3 Pages per student)
+        narrSubgenre: "Legend", // Legend | Myth | Fable
+        narrTitle: "",
+        narrHeroPhoto: "",
+        narrHeroCaption: "",
+        narrOrientation: "",
+
+        narrConflictPhoto1: "",
+        narrConflictCaption1: "",
+        narrConflictPhoto2: "",
+        narrConflictCaption2: "",
+        narrComplication: "",
+        narrGrammarBank: "Once upon a time, suddenly, fiercely, wandered, challenged, roared, eventually",
+
+        narrFinalePhoto: "",
+        narrFinaleCaption: "",
+        narrResolution: "",
+        narrMoralValue: "",
+        peerOrLecturerNote: ""
+      };
+    }
+
+    const SAMPLE_CLASS_ANTHOLOGY = {
+      bookTitle: "BASIC WRITTEN ENGLISH: Class Anthology",
+      bookSubtitle: "Everyday Scenes & Cultural Stories • Descriptive & Narrative Portfolio",
+      academicYear: "Semester 1 • Academic Year 2026/2027",
+      className: "Class A — English Education Department",
+      institution: "STKIP AL HIKMAH SURABAYA",
+      lecturer: "Dr. Ahmad Syafi'i, M.Pd.",
+      classReflection: "Through this collaborative class anthology, students of STKIP Al Hikmah Surabaya practiced observing everyday scenes to write vivid Descriptive Texts and retelling cultural heritage tales in engaging Narrative Texts.",
+      students: [
+        {
+          id: "stu_sample_1",
+          studentName: "Siti Aisyah (Sample Guide)",
+          studentNim: "2026110014",
+          studentPhoto: "",
+          descCategory: "Place",
+          descTitle: "Describe the Scene",
+          descMainPhoto: SAMPLE_MOUNTAIN_SCENE_SVG,
+          descMainCaption: "Figure 1.1: A family enjoying a sunny nature trip beside a mountain lake.",
+          descIdentification: "It is a beautiful day in the mountains. A family is enjoying a nature trip at a lake. The father is pointing towards the mountain, and the daughter is looking through binoculars. The mother is holding a map and smiling. They are wearing comfortable clothes and backpacks.",
+          descDetailPhoto1: "",
+          descDetailCaption1: "Figure 1.2: Wooden directional signboard pointing to Lake View, Walking Trail, Picnic Area, and Restrooms.",
+          descDetailPhoto2: "",
+          descDetailCaption2: "Figure 1.3: Backpackers' gear, trail map, binoculars, and blue water bottle on the stone wall.",
+          descBodyPart1: "There is a clear blue lake, tall trees and snow-covered mountains in the background. A signboard shows directions to different places like the lake view, walking trail, picnic area and restrooms. There is a bench and a water bottle nearby. The weather is sunny and pleasant.",
+          descVocabBank: "beautiful, clear blue, tall, snow-covered, comfortable, sunny, pleasant, peaceful, relaxing",
+          descFeaturePhoto: "",
+          descFeatureCaption: "Figure 1.4: Tranquil lakeside atmosphere surrounded by evergreen pine forests.",
+          descBodyPart2: "It looks like a peaceful and relaxing place to spend time with family and enjoy nature. Fresh mountain air, bright sunlight, and scenic views make this lakeside trail an ideal destination for weekend outdoor adventures and family bonding.",
+          descCheckIdent: true,
+          descCheckAdj: true,
+          descCheckTense: true,
+
+          narrSubgenre: "Legend",
+          narrTitle: "The Legend of Sura and Baya",
+          narrHeroPhoto: "",
+          narrHeroCaption: "Illustration 2.1: The great estuary where Sura the shark and Baya the crocodile divided their realms.",
+          narrOrientation: "Long ago, in the lush coastal waters of East Java, lived two mighty rulers of the wild: Sura, a fearless white shark who commanded the deep blue sea, and Baya, a colossal armored crocodile who reigned over the muddy riverbanks. For years, both creatures hunted in their own territories, yet their fierce pride often drove them into bitter quarrels over prey.",
+          narrConflictPhoto1: "",
+          narrConflictCaption1: "Illustration 2.2: The solemn boundary pact between the ocean and the river.",
+          narrConflictPhoto2: "",
+          narrConflictCaption2: "Illustration 2.3: The epic clash at the river estuary that shook the shoreline.",
+          narrComplication: "To end their endless battles, Sura and Baya forged a solemn pact: Sura would hunt exclusively in the ocean, while Baya would rule the river. Peace lasted until a harsh dry season emptied the sea of fish. Driven by hunger, Sura secretly swam upstream into Baya's river. When Baya discovered the betrayal, fury erupted between them. They clashed violently at the river mouth—Sura slashing with his razor-sharp tail, and Baya clamping down with his iron jaws.",
+          narrGrammarBank: "Long ago, solemnly, secretly, upstream, fury erupted, clashed violently, eventually",
+          narrFinalePhoto: "",
+          narrFinaleCaption: "Illustration 2.4: The enduring emblem of Sura and Baya standing proudly in Surabaya.",
+          narrResolution: "Eventually, exhausted and wounded from the fierce duel, Sura retreated back into the deep ocean, while Baya returned to guard the riverbank. The local villagers who witnessed the extraordinary battle named their settlement 'Surabaya'—combining Sura and Baya—to honor the courage of both guardians.",
+          narrMoralValue: "True peace requires honesty and respect for agreements; breaking a solemn promise leads only to conflict and loss.",
+          peerOrLecturerNote: "Model sample matching the 'Describe the Scene' poster style! Ready for class contributors."
+        },
+        {
+          id: "stu_sample_2",
+          studentName: "Muhammad Rizky",
+          studentNim: "2026110029",
+          studentPhoto: "",
+          descCategory: "Object",
+          descTitle: "Describe the Object",
+          descMainPhoto: "",
+          descMainCaption: "Figure 1.1: The classic matte-black mechanical typewriter resting on our family study desk.",
+          descIdentification: "Sitting proudly on a wooden bookshelf in my family's study room is my grandfather's 1968 mechanical typewriter. Crafted from heavy cast iron and gleaming chrome, this vintage writing machine is more than an antique household object; it is a cherished family heirloom that typed hundreds of letters, poems, and teaching notes across five decades.",
+          descDetailPhoto1: "",
+          descDetailCaption1: "Figure 1.2: Round glass-rimmed keys arranged in the classic QWERTY layout.",
+          descDetailPhoto2: "",
+          descDetailCaption2: "Figure 1.3: Silver carriage return lever and worn black-and-red ink ribbon spools.",
+          descBodyPart1: "The typewriter features a sturdy matte-black metal frame accented with silver trim and forty-four circular keys rimmed in tarnished brass. Each key displays crisp white lettering beneath clear glass covers that feel cool and smooth beneath my fingertips. Behind the keyboard sits a wide rubber roller, called a platen, flanked by two cylindrical spools holding a dual-color ink ribbon.",
+          descVocabBank: "vintage, heavy, metallic, tarnished, rhythmic, nostalgic, sturdy, heirloom",
+          descFeaturePhoto: "",
+          descFeatureCaption: "Figure 1.4: Freshly typed sheet of paper emerging from the roller.",
+          descBodyPart2: "Whenever someone presses a key, the metal typebar snaps forward with a sharp, rhythmic 'clack' followed by the cheerful 'ding!' of the margin bell at the end of every line. Unlike silent modern laptops, this antique typewriter slows down my thoughts and reminds me that every word written on paper carries weight, patience, and intention.",
+          descCheckIdent: true,
+          descCheckAdj: true,
+          descCheckTense: true,
+
+          narrSubgenre: "Fable",
+          narrTitle: "The Wise Mouse Deer and the Crocodiles",
+          narrHeroPhoto: "",
+          narrHeroCaption: "Illustration 2.1: Kancil standing calmly beside the wide, crocodile-infested river.",
+          narrOrientation: "Once upon a time, in a sun-dappled tropical forest, lived Kancil, a small yet remarkably clever mouse deer. One hot afternoon, Kancil spotted a grove of ripe, sweet rambutan trees growing across a wide river. However, the deep water was guarded by a dozen hungry crocodiles waiting beneath the surface.",
+          narrConflictPhoto1: "",
+          narrConflictCaption1: "Illustration 2.2: The river leader snapping his jaws at the riverbank.",
+          narrConflictPhoto2: "",
+          narrConflictCaption2: "Illustration 2.3: Crocodiles lining up like a living bridge across the water.",
+          narrComplication: "As Kancil approached the water's edge, the largest crocodile lunged forward, intending to swallow him whole. Thinking quickly, Kancil held up a paw and announced that the King of the Forest had ordered a royal feast—and needed an exact count of every crocodile in the river first! Flattered and greedy for a banquet, the crocodiles eagerly lined up side by side from one riverbank to the other.",
+          narrGrammarBank: "Once upon a time, spotted, lunged, quickly, announced, eagerly, hopped, chuckled",
+          narrFinalePhoto: "",
+          narrFinaleCaption: "Illustration 2.4: Kancil safely reaching the lush fruit grove on the opposite bank.",
+          narrResolution: "Kancil hopped lightly across their scaly backs, counting loudly from one to twelve until he leaped safely onto the opposite bank. Turning back with a polite bow, he thanked the bewildered crocodiles for serving as his bridge and trotted happily toward the sweet rambutan orchard.",
+          narrMoralValue: "Intelligence, calmness, and wit can overcome brute strength and greed in any difficult situation.",
+          peerOrLecturerNote: "Great pacing in the Fable complication and clear sensory imagery for the typewriter!"
+        }
+      ]
+    };
+
+    let bookData = loadSavedData();
+    let currentSpreadIndex = 0;
+    let isMobileSingleView = window.innerWidth < 860;
+    let currentMode = IS_STANDALONE_PUBLISHED ? 'preview' : 'edit';
+    let audioEnabled = true;
+    let isZoomed = false;
+    let isFlipping = false;
+    let activePhotoField = null; // { studentIdx, fieldKey }
+
+    /*************************************************************************
+     * 2. DYNAMIC PAGE MAP BUILDER (COVER + TOC + N*6 STUDENT PAGES + BACK)
+     *************************************************************************/
+    // Page 1: Book Front Cover
+    // Page 2: Interactive Table of Contents (Daftar Isi Mahasiswa)
+    // Pages 3 .. (2 + students.length * 6): Student Pages (6 pages per student)
+    // Final Page (3 + students.length * 6): Book Back Cover & Class Summary
+
+    function getTotalPages() {
+      return 3 + (bookData.students.length * 6);
+    }
+
+    function getPageDescriptor(pageNum) {
+      const total = getTotalPages();
+      if (pageNum === 1) {
+        return { type: 'cover', label: 'Front Cover' };
+      }
+      if (pageNum === 2) {
+        return { type: 'toc', label: 'Table of Contents' };
+      }
+      if (pageNum === total) {
+        return { type: 'back', label: 'Back Cover' };
+      }
+
+      const offset = pageNum - 3; // 0-based index within student pages
+      const studentIndex = Math.floor(offset / 6);
+      const subPage = (offset % 6) + 1; // 1..6
+      const student = bookData.students[studentIndex];
+
+      const subLabels = [
+        'Descriptive 1/3',
+        'Descriptive 2/3',
+        'Descriptive 3/3',
+        'Narrative 1/3',
+        'Narrative 2/3',
+        'Narrative 3/3'
+      ];
+
+      return {
+        type: 'student',
+        studentIndex,
+        subPage,
+        student,
+        label: `${student?.studentName || 'Student ' + (studentIndex + 1)} • ${subLabels[subPage - 1]}`
+      };
+    }
+
+    function buildDualSpreads() {
+      const total = getTotalPages();
+      const spreads = [[null, 1]]; // Front cover on right
+      let p = 2;
+      while (p < total) {
+        spreads.push([p, p + 1]);
+        p += 2;
+      }
+      // Since total = 3 + 6N (always odd: 3, 9, 15, 21...), p === total at loop end!
+      spreads.push([total, null]); // Back cover on left
+      return spreads;
+    }
+
+    /*************************************************************************
+     * 3. AUDIO SYNTHESIZER (WEB AUDIO API — SOFT PAPER FLIP SOUND)
+     *************************************************************************/
+    let audioCtx = null;
+
+    function playPaperFlipSound() {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const duration = 0.34;
+        const sampleRate = audioCtx.sampleRate;
+        const bufferSize = Math.floor(sampleRate * duration);
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          const progress = i / bufferSize;
+          const envelope = Math.sin(progress * Math.PI) * Math.pow(1 - progress, 0.7);
+          output[i] = (Math.random() * 2 - 1) * envelope * 0.45;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(650, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(1950, audioCtx.currentTime + duration * 0.65);
+        filter.Q.value = 1.4;
+
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.08);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        whiteNoise.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        whiteNoise.start();
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('audio-icon');
+      icon.className = audioEnabled ? 'fa-solid fa-volume-high text-amber-400' : 'fa-solid fa-volume-xmark text-slate-500';
+      showToast(audioEnabled ? 'Page-flip sound enabled' : 'Page-flip sound muted');
+    }
+
+    /*************************************************************************
+     * 4. STORAGE, IMAGE COMPRESSION & STATS
+     *************************************************************************/
+    function loadSavedData() {
+      if (IS_STANDALONE_PUBLISHED && EMBEDDED_PUBLISHED_DATA) {
+        return EMBEDDED_PUBLISHED_DATA;
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+            return { ...SAMPLE_CLASS_ANTHOLOGY, ...parsed };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(SAMPLE_CLASS_ANTHOLOGY));
+    }
+
+    let saveTimeout = null;
+    function triggerAutoSave() {
+      if (IS_STANDALONE_PUBLISHED) return;
+      const badge = document.getElementById('save-text');
+      if (badge) badge.textContent = 'Saving...';
+
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(bookData));
+          if (badge) badge.textContent = 'Saved';
+        } catch (e) {
+          if (badge) badge.textContent = 'Storage Full';
+          showToast('Browser storage nearly full! Export a backup or publish HTML.', 'error');
+        }
+        updateGlobalStatsUI();
+      }, 350);
+    }
+
+    function compressImage(file, maxWidth = 720, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function countWords(text) {
+      if (!text) return 0;
+      const cleaned = String(text).trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).length;
+    }
+
+    function getStudentStats(stu) {
+      const descWords =
+        countWords(stu.descIdentification) +
+        countWords(stu.descBodyPart1) +
+        countWords(stu.descBodyPart2);
+
+      const narrWords =
+        countWords(stu.narrOrientation) +
+        countWords(stu.narrComplication) +
+        countWords(stu.narrResolution) +
+        countWords(stu.narrMoralValue);
+
+      const photoKeys = [
+        'studentPhoto',
+        'descMainPhoto',
+        'descDetailPhoto1',
+        'descDetailPhoto2',
+        'descFeaturePhoto',
+        'narrHeroPhoto',
+        'narrConflictPhoto1',
+        'narrConflictPhoto2',
+        'narrFinalePhoto'
+      ];
+      const photos = photoKeys.filter(k => Boolean(stu[k])).length;
+      const totalWords = descWords + narrWords;
+      const isComplete = descWords >= 40 && narrWords >= 40 && Boolean(stu.studentName.trim());
+
+      return { descWords, narrWords, totalWords, photos, isComplete };
+    }
+
+    function getClassStats() {
+      let totalWords = 0;
+      let totalPhotos = 0;
+      let completedStudents = 0;
+
+      bookData.students.forEach(stu => {
+        const st = getStudentStats(stu);
+        totalWords += st.totalWords;
+        totalPhotos += st.photos;
+        if (st.isComplete) completedStudents++;
+      });
+
+      return {
+        studentCount: bookData.students.length,
+        totalPages: getTotalPages(),
+        totalWords,
+        totalPhotos,
+        completedStudents
+      };
+    }
+
+    /*************************************************************************
+     * 5. PHOTO UPLOAD & DRAG-AND-DROP HANDLERS (PER STUDENT)
+     *************************************************************************/
+    function triggerPhotoUpload(studentIdx, fieldKey) {
+      if (currentMode !== 'edit') return;
+      activePhotoField = { studentIdx, fieldKey };
+      const input = document.getElementById('global-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    function removePhoto(event, studentIdx, fieldKey) {
+      event.stopPropagation();
+      if (bookData.students[studentIdx]) {
+        bookData.students[studentIdx][fieldKey] = '';
+        triggerAutoSave();
+        renderCurrentView();
+        showToast('Photo removed');
+      }
+    }
+
+    document.getElementById('global-photo-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !activePhotoField) return;
+      await handleImageFile(file, activePhotoField.studentIdx, activePhotoField.fieldKey);
+    });
+
+    async function handleImageFile(file, studentIdx, fieldKey) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (JPG, PNG, WebP).', 'error');
+        return;
+      }
+      try {
+        showToast('Optimizing photo for class flipbook...');
+        const compressedDataUrl = await compressImage(file, 720, 0.74);
+        if (bookData.students[studentIdx]) {
+          bookData.students[studentIdx][fieldKey] = compressedDataUrl;
+          triggerAutoSave();
+          renderCurrentView();
+          showToast('Photo uploaded & saved!');
+        }
+      } catch (err) {
+        showToast('Failed to process image.', 'error');
+      }
+    }
+
+    function handleDragOver(e) {
+      if (currentMode !== 'edit') return;
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    async function handleDrop(e, studentIdx, fieldKey) {
+      if (currentMode !== 'edit') return;
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        await handleImageFile(file, studentIdx, fieldKey);
+      }
+    }
+
+    /*************************************************************************
+     * 6. REUSABLE UI BUILDERS FOR BOOK-LEVEL & STUDENT-LEVEL FIELDS
+     *************************************************************************/
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderPhotoSlot({ studentIdx, fieldKey, heightClass, iconClass, title, subtitle, isCircular = false }) {
+      const stu = bookData.students[studentIdx];
+      const imgSrc = stu ? stu[fieldKey] : '';
+      const shapeClass = isCircular ? 'rounded-full aspect-square' : `rounded-xl w-full ${heightClass}`;
+
+      if (imgSrc) {
+        return `
+          <div onclick="triggerPhotoUpload(${studentIdx}, '${fieldKey}')"
+               ondragover="handleDragOver(event)"
+               ondragleave="handleDragLeave(event)"
+               ondrop="handleDrop(event, ${studentIdx}, '${fieldKey}')"
+               class="photo-slot ${shapeClass} border-2 border-slate-300/80 shadow-inner bg-slate-100 group">
+            <img src="${imgSrc}" alt="${escapeHtml(title)}" class="w-full h-full object-cover" />
+            <div class="photo-overlay-actions edit-only-ui opacity-0 transition-opacity duration-200 absolute inset-0 bg-slate-900/60 flex items-center justify-center gap-1.5">
+              <span class="px-2 py-1 rounded-lg bg-white text-slate-900 text-[10px] font-semibold shadow">
+                <i class="fa-solid fa-camera mr-1"></i> Change
+              </span>
+              <button type="button" onclick="removePhoto(event, ${studentIdx}, '${fieldKey}')" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-semibold shadow hover:bg-rose-700">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div onclick="triggerPhotoUpload(${studentIdx}, '${fieldKey}')"
+             ondragover="handleDragOver(event)"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event, ${studentIdx}, '${fieldKey}')"
+             class="photo-slot ${shapeClass} border-2 border-dashed border-slate-300 hover:border-amber-500 bg-amber-50/40 hover:bg-amber-50/80 flex flex-col items-center justify-center text-center p-2 transition">
+          <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-1 text-xs shadow-sm">
+            <i class="fa-solid ${iconClass}"></i>
+          </div>
+          <p class="text-[10.5px] font-bold text-slate-700 leading-tight">${title}</p>
+          ${subtitle ? `<p class="text-[9px] text-slate-500 mt-0.5 leading-tight edit-only-ui">${subtitle}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function renderBookEditable({ fieldKey, placeholder, className = '', tag = 'div' }) {
+      const value = bookData[fieldKey] || '';
+      return `<${tag} contenteditable="${currentMode === 'edit'}" data-book-field="${fieldKey}" data-placeholder="${escapeHtml(placeholder)}" oninput="handleBookInput(this)" class="${className}">${escapeHtml(value)}</${tag}>`;
+    }
+
+    function renderStudentEditable({ studentIdx, fieldKey, placeholder, className = '', tag = 'div' }) {
+      const stu = bookData.students[studentIdx];
+      const value = stu ? (stu[fieldKey] || '') : '';
+      return `<${tag} contenteditable="${currentMode === 'edit'}" data-stu-idx="${studentIdx}" data-stu-field="${fieldKey}" data-placeholder="${escapeHtml(placeholder)}" oninput="handleStudentInput(this)" class="${className}">${escapeHtml(value)}</${tag}>`;
+    }
+
+    function handleBookInput(el) {
+      const field = el.getAttribute('data-book-field');
+      if (!field) return;
+      bookData[field] = el.innerText;
+      triggerAutoSave();
+    }
+
+    function handleStudentInput(el) {
+      const idx = parseInt(el.getAttribute('data-stu-idx'), 10);
+      const field = el.getAttribute('data-stu-field');
+      if (isNaN(idx) || !field || !bookData.students[idx]) return;
+      bookData.students[idx][field] = el.innerText;
+      triggerAutoSave();
+      if (field === 'studentName' || field === 'studentNim') {
+        syncStudentDropdownAndHeader();
+      }
+    }
+
+    function setStudentCategory(studentIdx, fieldKey, val) {
+      if (currentMode !== 'edit' || !bookData.students[studentIdx]) return;
+      bookData.students[studentIdx][fieldKey] = val;
+      triggerAutoSave();
+      renderCurrentView();
+    }
+
+    function toggleStudentChecklist(studentIdx, fieldKey) {
+      if (currentMode !== 'edit' || !bookData.students[studentIdx]) return;
+      bookData.students[studentIdx][fieldKey] = !bookData.students[studentIdx][fieldKey];
+      triggerAutoSave();
+      renderCurrentView();
+    }
+
+    /*************************************************************************
+     * 7. INDIVIDUAL A4 PAGE TEMPLATES (COVER, TOC, 6 PAGES/STUDENT, BACK)
+     *************************************************************************/
+    function generatePageHTML(pageNum, side = 'single') {
+      const spineClass = side === 'left' ? 'spine-left-page' : (side === 'right' ? 'spine-right-page' : '');
+      const totalPages = getTotalPages();
+      const cornerCurl = side === 'left'
+        ? `<div onclick="prevPage()" title="Previous Page" class="corner-curl-left edit-only-ui"></div>`
+        : (side === 'right' && pageNum < totalPages
+          ? `<div onclick="nextPage()" title="Next Page" class="corner-curl-right edit-only-ui"></div>`
+          : '');
+
+      const desc = getPageDescriptor(pageNum);
+      let content = '';
+
+      /* ==================== PAGE 1: CLASS ANTHOLOGY FRONT COVER ==================== */
+      if (desc.type === 'cover') {
+        const stats = getClassStats();
+        content = `
+          <div class="h-full flex flex-col justify-between p-6 sm:p-8 relative bg-gradient-to-br from-[#162238] via-[#1E293B] to-[#0F172A] text-white overflow-hidden">
+            <div class="absolute inset-3.5 border border-amber-400/35 rounded-lg pointer-events-none"></div>
+            <div class="absolute inset-5 border border-amber-400/15 rounded pointer-events-none"></div>
+            <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amber-500/10 blur-xl animate-float-slow pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-12 w-52 h-52 rounded-full bg-sky-500/10 blur-xl pointer-events-none"></div>
+
+            <!-- Institutional Top Header -->
+            <div class="relative z-10 text-center pt-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-widest mb-2.5">
+                <i class="fa-solid fa-book-open"></i> Collaborative Class Flipbook
+              </div>
+              <p class="text-[11px] font-semibold tracking-wider uppercase text-slate-300">
+                Program Studi Pendidikan Bahasa Inggris
+              </p>
+              ${renderBookEditable({
+                fieldKey: 'institution',
+                placeholder: 'STKIP AL HIKMAH SURABAYA',
+                tag: 'p',
+                className: 'font-serifDisplay text-sm font-bold text-amber-400 tracking-wide !bg-white/10 !text-amber-300'
+              })}
+            </div>
+
+            <!-- Center Anthology Title & Emblem -->
+            <div class="relative z-10 flex flex-col items-center text-center my-auto py-3">
+              <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mb-4"></div>
+
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-xl shadow-amber-950/60 border border-amber-300/40 mb-4">
+                <i class="fa-solid fa-feather-pointed text-2xl text-white"></i>
+              </div>
+
+              ${renderBookEditable({
+                fieldKey: 'bookTitle',
+                placeholder: 'BASIC WRITTEN ENGLISH: Class Anthology',
+                tag: 'h2',
+                className: 'font-serifDisplay text-2xl sm:text-[26px] font-extrabold text-white leading-tight max-w-[92%] mb-2.5 !bg-white/10 !text-white'
+              })}
+
+              ${renderBookEditable({
+                fieldKey: 'bookSubtitle',
+                placeholder: 'A Collaborative Portfolio in Descriptive & Narrative Writing',
+                tag: 'p',
+                className: 'text-xs sm:text-[13px] text-amber-200/90 italic font-serifBody max-w-[86%] mb-4 !bg-white/10 !text-amber-100'
+              })}
+
+              <!-- Class Metadata Card -->
+              <div class="w-full max-w-[88%] bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 text-center space-y-2">
+                ${renderBookEditable({
+                  fieldKey: 'className',
+                  placeholder: 'Class A — English Education Department',
+                  tag: 'p',
+                  className: 'text-xs font-bold text-white !bg-white/10 !text-white'
+                })}
+                ${renderBookEditable({
+                  fieldKey: 'academicYear',
+                  placeholder: 'Semester 1 • Academic Year 2026/2027',
+                  tag: 'p',
+                  className: 'text-[11px] text-slate-300 !bg-white/10 !text-slate-200'
+                })}
+
+                <div class="pt-2 border-t border-white/15 flex items-center justify-center gap-3 text-[10.5px]">
+                  <span class="px-2.5 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 font-semibold">
+                    <i class="fa-solid fa-users mr-1"></i> ${stats.studentCount} Student Contributors
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-semibold">
+                    <i class="fa-solid fa-file-lines mr-1"></i> ${stats.totalPages} A4 Pages
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Lecturer Credit & Open TOC CTA -->
+            <div class="relative z-10 text-center pb-1 border-t border-white/15 pt-2.5">
+              <p class="text-[10px] uppercase tracking-widest text-slate-400">Course Lecturer & Editor</p>
+              ${renderBookEditable({
+                fieldKey: 'lecturer',
+                placeholder: "Dr. Ahmad Syafi'i, M.Pd.",
+                tag: 'p',
+                className: 'text-xs font-bold text-amber-300 mt-0.5 !bg-white/10 !text-amber-300'
+              })}
+              <div class="mt-2 flex items-center justify-center gap-2">
+                <button onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-600/90 hover:bg-sky-500 text-white text-[10px] font-bold shadow transition">
+                  <i class="fa-solid fa-circle-question"></i> <span>Petunjuk</span>
+                </button>
+                <button onclick="jumpToPage(2)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-600/90 hover:bg-amber-500 text-white text-[10px] font-bold shadow transition">
+                  <span>Daftar Isi</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== PAGE 2: INTERACTIVE TABLE OF CONTENTS ==================== */
+      else if (desc.type === 'toc') {
+        const rowsHtml = bookData.students.map((stu, idx) => {
+          const startPage = 3 + (idx * 6);
+          const endPage = startPage + 5;
+          const st = getStudentStats(stu);
+          const displayName = stu.studentName.trim() || `Student #${idx + 1} (Click to Fill)`;
+          const displayTopic = stu.descTitle.trim() || `${stu.descCategory} Description`;
+          const displayStory = stu.narrTitle.trim() || `${stu.narrSubgenre} Narrative`;
+
+          return `
+            <div onclick="jumpToPage(${startPage})" class="group cursor-pointer p-2 rounded-xl bg-white/85 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 shadow-sm transition flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-amber-400/50">
+                  ${stu.studentPhoto
+                    ? `<img src="${stu.studentPhoto}" class="w-full h-full object-cover" />`
+                    : `<span>${idx + 1}</span>`}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <p class="text-xs font-bold text-slate-900 truncate group-hover:text-amber-800">${escapeHtml(displayName)}</p>
+                    ${stu.studentNim ? `<span class="text-[9.5px] text-slate-500 font-mono">(${escapeHtml(stu.studentNim)})</span>` : ''}
+                  </div>
+                  <p class="text-[9.5px] text-slate-600 truncate">
+                    <span class="text-amber-700 font-semibold">[${stu.descCategory}]</span> ${escapeHtml(displayTopic)} • 
+                    <span class="text-emerald-700 font-semibold">[${stu.narrSubgenre}]</span> ${escapeHtml(displayStory)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${st.isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${st.totalWords}w
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-slate-800 group-hover:bg-amber-600 text-white text-[9.5px] font-bold transition">
+                  p. ${startPage}–${endPage}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        content = `
+          <div class="h-full flex flex-col justify-between p-5 sm:p-6 paper-surface">
+            <div class="flex-1 flex flex-col min-h-0">
+              <div class="flex items-center justify-between border-b-2 border-slate-800 pb-2 mb-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700 block">Class Anthology Directory</span>
+                  <h3 class="font-serifDisplay text-lg font-extrabold text-slate-900">Table of Contents (Daftar Isi)</h3>
+                </div>
+                <button onclick="openRosterModal()" class="edit-only-ui px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold shadow-sm transition">
+                  <i class="fa-solid fa-user-plus mr-1"></i> + Student
+                </button>
+              </div>
+
+              <p class="text-[10.5px] text-slate-600 mb-2.5">
+                Click any student entry below to jump directly to their 6-page portfolio (3 pages of <strong>Descriptive Text</strong> + 3 pages of <strong>Narrative Text</strong>).
+              </p>
+
+              <!-- Scrollable Student Directory List -->
+              <div class="flex-1 overflow-y-auto clean-scroll space-y-2 pr-1">
+                ${rowsHtml}
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-200 pt-1.5 mt-2">
+              <span>${escapeHtml(bookData.institution)}</span>
+              <span class="font-bold text-slate-600">Page 2</span>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== FINAL PAGE: BACK COVER & CLASS COLOPHON ==================== */
+      else if (desc.type === 'back') {
+        const stats = getClassStats();
+        content = `
+          <div class="h-full flex flex-col justify-between p-6 sm:p-8 relative bg-gradient-to-br from-[#1E293B] via-[#162238] to-[#0F172A] text-white overflow-hidden">
+            <div class="absolute inset-3.5 border border-amber-400/30 rounded-lg pointer-events-none"></div>
+
+            <div class="relative z-10 text-center pt-2">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-widest mb-1.5">
+                Anthology Colophon & Summary
+              </span>
+              <h3 class="font-serifDisplay text-xl font-bold text-white">
+                Class Portfolio Achievement
+              </h3>
+            </div>
+
+            <!-- Class Aggregate Metrics -->
+            <div class="relative z-10 grid grid-cols-3 gap-2.5 text-center my-3">
+              <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+                <p class="text-[9.5px] uppercase tracking-wider text-indigo-300 font-semibold">Contributors</p>
+                <p class="font-serifDisplay text-xl font-extrabold text-white mt-0.5">${stats.studentCount}</p>
+                <p class="text-[9px] text-slate-300">students</p>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+                <p class="text-[9.5px] uppercase tracking-wider text-amber-300 font-semibold">Total Volume</p>
+                <p class="font-serifDisplay text-xl font-extrabold text-white mt-0.5">${stats.totalPages}</p>
+                <p class="text-[9px] text-slate-300">A4 pages</p>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-xl p-3">
+                <p class="text-[9.5px] uppercase tracking-wider text-emerald-300 font-semibold">Class Words</p>
+                <p class="font-serifDisplay text-xl font-extrabold text-white mt-0.5">${stats.totalWords}</p>
+                <p class="text-[9px] text-slate-300">words written</p>
+              </div>
+            </div>
+
+            <!-- Editorial & Course Reflection Note -->
+            <div class="relative z-10 bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                <i class="fa-solid fa-quote-left mr-1"></i> Course Editorial Note
+              </p>
+              ${renderBookEditable({
+                fieldKey: 'classReflection',
+                placeholder: 'Write a closing editorial remark for this class anthology...',
+                tag: 'div',
+                className: 'font-serifBody text-xs leading-relaxed text-slate-100 min-h-[110px] !bg-white/10 !text-white'
+              })}
+            </div>
+
+            <!-- Institutional Stamp & Actions -->
+            <div class="relative z-10 bg-amber-50 text-slate-900 rounded-xl p-3.5 border-2 border-amber-400/80 shadow-lg text-center">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Verified Academic Publication</p>
+              <p class="font-serifDisplay text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(bookData.institution)}</p>
+              <p class="text-[11px] text-slate-700 mt-0.5">Lecturer: <strong>${escapeHtml(bookData.lecturer)}</strong></p>
+            </div>
+
+            <div class="relative z-10 text-center text-[10px] text-slate-400 border-t border-white/15 pt-2 flex items-center justify-between">
+              <button onclick="jumpToPage(2)" class="text-amber-300 hover:underline font-semibold">
+                <i class="fa-solid fa-list-ol mr-1"></i> Back to Contents
+              </button>
+              <span>Page ${pageNum} of ${totalPages}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== STUDENT PORTFOLIO PAGES (6 PAGES PER STUDENT) ==================== */
+      else if (desc.type === 'student') {
+        const sIdx = desc.studentIndex;
+        const sub = desc.subPage;
+        const stu = desc.student;
+        const isDesc = sub <= 3;
+
+        const studentBanner = `
+          <div class="flex items-center justify-between gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl mb-2 shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded-full border border-amber-400 overflow-hidden shrink-0 bg-slate-800">
+                ${renderPhotoSlot({
+                  studentIdx: sIdx,
+                  fieldKey: 'studentPhoto',
+                  heightClass: 'h-7',
+                  iconClass: 'fa-user',
+                  title: '',
+                  subtitle: '',
+                  isCircular: true
+                })}
+              </div>
+              <div class="min-w-0 flex items-center gap-1.5">
+                ${renderStudentEditable({
+                  studentIdx: sIdx,
+                  fieldKey: 'studentName',
+                  placeholder: 'Nama Mahasiswa...',
+                  tag: 'span',
+                  className: 'text-[11px] font-bold text-amber-300 truncate !bg-white/10 !text-amber-200'
+                })}
+                <span class="text-slate-500 text-[10px]">•</span>
+                ${renderStudentEditable({
+                  studentIdx: sIdx,
+                  fieldKey: 'studentNim',
+                  placeholder: 'NIM...',
+                  tag: 'span',
+                  className: 'text-[10px] text-slate-300 font-mono !bg-white/10 !text-slate-200'
+                })}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="exportStudentPDF(${sIdx})" title="Unduh 6 halaman mahasiswa ini (PDF / Cetak)" class="edit-only-ui px-2 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30 text-[9px] font-semibold">
+                <i class="fa-solid fa-download"></i> Unduh
+              </button>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${isDesc ? 'bg-amber-500/25 text-amber-300' : 'bg-emerald-500/25 text-emerald-300'}">
+                ${isDesc ? `Desc ${sub}/3` : `Narr ${sub - 3}/3`}
+              </span>
+            </div>
+          </div>
+        `;
+
+        /* ---------- STUDENT SUBPAGE 1: DESCRIPTIVE 1/3 (ILLUSTRATED POSTER "DESCRIBE THE SCENE" LAYOUT) ---------- */
+        if (sub === 1) {
+          content = `
+            <div class="h-full flex flex-col justify-between paper-surface relative overflow-hidden">
+              <!-- Subtle Botanical Leaf Corner Accents inspired by reference poster -->
+              <svg class="absolute bottom-7 left-0 w-16 h-16 text-emerald-700/20 pointer-events-none z-10" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M0,100 C10,60 40,45 75,55 C55,80 30,92 0,100 Z"/>
+                <path d="M0,100 C25,75 55,75 85,92 C55,100 25,100 0,100 Z" opacity="0.7"/>
+              </svg>
+              <svg class="absolute bottom-7 right-0 w-16 h-16 text-emerald-700/20 pointer-events-none z-10 transform scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M0,100 C10,60 40,45 75,55 C55,80 30,92 0,100 Z"/>
+                <path d="M0,100 C25,75 55,75 85,92 C55,100 25,100 0,100 Z" opacity="0.7"/>
+              </svg>
+
+              <!-- Top Hero Scene Banner with Curved White Paper Transition -->
+              <div class="relative">
+                <div class="px-3.5 pt-3 pb-1 relative z-20">
+                  ${studentBanner}
+                </div>
+
+                <!-- Full-Bleed Top Hero Photo Slot -->
+                <div class="px-3.5">
+                  <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'descMainPhoto',
+                      heightClass: 'h-44 sm:h-48',
+                      iconClass: 'fa-camera-retro',
+                      title: `Upload ${stu.descCategory} Photo`,
+                      subtitle: 'Klik atau tarik foto pemandangan, orang, atau benda ke sini'
+                    })}
+
+                    <!-- Top-Left Circular Course Badge (matching poster badge placement) -->
+                    <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow border border-sky-200 flex items-center gap-1.5 pointer-events-none">
+                      <span class="w-4 h-4 rounded-full bg-navyDeep text-white flex items-center justify-center text-[8px]">
+                        <i class="fa-solid fa-earth-americas"></i>
+                      </span>
+                      <span class="text-[8.5px] font-extrabold text-navyDeep tracking-tight">BWE • Descriptive 1/3</span>
+                    </div>
+
+                    <!-- Top-Right Category Switcher Pill -->
+                    <div class="absolute top-2.5 right-2.5 flex items-center gap-0.5 bg-white/95 backdrop-blur-sm p-0.5 rounded-full shadow border border-slate-200">
+                      ${['Place', 'Person', 'Object'].map(cat => `
+                        <button type="button" onclick="setStudentCategory(${sIdx}, 'descCategory', '${cat}')"
+                          class="px-2 py-0.5 rounded-full text-[8.5px] font-bold transition ${stu.descCategory === cat ? 'bg-navyDeep text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'}">
+                          ${cat}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Torn / Curved White Paper Divider Overlap -->
+                <div class="-mt-3 relative z-10 px-4">
+                  <div class="bg-white rounded-t-2xl pt-2.5 pb-1 text-center shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'descTitle',
+                      placeholder: 'Describe the Scene',
+                      tag: 'h2',
+                      className: 'font-posterDisplay text-xl sm:text-[22px] font-bold text-navyDeep tracking-tight inline-block brush-highlight-sky'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'descMainCaption',
+                      placeholder: 'Add a short scene caption...',
+                      tag: 'p',
+                      className: 'text-[9.5px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Middle Clean Readable Prose Section (Matching Poster Typography) -->
+              <div class="px-5 flex-1 flex flex-col justify-center relative z-10">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider text-sky-700">
+                    1. Identification & Scene Overview (Present Continuous / Simple Present)
+                  </span>
+                </div>
+                ${renderStudentEditable({
+                  studentIdx: sIdx,
+                  fieldKey: 'descIdentification',
+                  placeholder: 'It is a beautiful day... Describe who is in the scene, what they are doing, and what is in the background...',
+                  tag: 'div',
+                  className: 'font-sans text-[11.5px] leading-[1.65] text-slate-800 text-center bg-white/80 rounded-xl p-2.5 border border-slate-100 min-h-[115px] max-h-[145px] overflow-y-auto clean-scroll'
+                })}
+              </div>
+
+              <!-- Bottom Warm Yellow/Cream Poster Ribbon & Page Number -->
+              <div class="px-4 pb-3 pt-1 relative z-10">
+                <div class="poster-footer-ribbon py-1.5 px-3 text-center mb-1.5 border border-amber-200/70">
+                  <p class="font-posterDisplay text-[11px] font-bold text-navyDeep">Basic Written English Portfolio</p>
+                  <p class="text-[9px] font-semibold text-slate-700">Everyday Scenes • Vivid English • STKIP Al Hikmah Surabaya</p>
+                </div>
+                <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                  <button onclick="jumpToPage(2)" class="hover:text-amber-700"><i class="fa-solid fa-list-ol mr-1"></i>TOC</button>
+                  <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ---------- STUDENT SUBPAGE 2: DESCRIPTIVE 2/3 (DETAILS & GALLERY) ---------- */
+        else if (sub === 2) {
+          content = `
+            <div class="h-full flex flex-col justify-between p-4 sm:p-5 paper-surface">
+              <div>
+                ${studentBanner}
+                <div class="text-center border-b-2 border-sky-200 pb-2 mb-2.5">
+                  <span class="text-[9px] font-extrabold uppercase tracking-widest text-sky-700 block">Part I • Descriptive Text (2 of 3)</span>
+                  <h3 class="font-posterDisplay text-lg font-bold text-navyDeep inline-block brush-highlight-sky mt-0.5">
+                    Details & Background Elements
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                  <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'descDetailPhoto1',
+                      heightClass: 'h-28 sm:h-30',
+                      iconClass: 'fa-signs-post',
+                      title: 'Detail Photo 1',
+                      subtitle: 'Landmark / Signboard / Close-up'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'descDetailCaption1',
+                      placeholder: 'Caption for detail 1...',
+                      tag: 'p',
+                      className: 'text-[9px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                  <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'descDetailPhoto2',
+                      heightClass: 'h-28 sm:h-30',
+                      iconClass: 'fa-binoculars',
+                      title: 'Detail Photo 2',
+                      subtitle: 'Objects / People / Features'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'descDetailCaption2',
+                      placeholder: 'Caption for detail 2...',
+                      tag: 'p',
+                      className: 'text-[9px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                </div>
+
+                <div class="bg-white/95 rounded-2xl p-3 border border-slate-200 shadow-sm mb-2.5">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-sky-800">
+                      2. Specific Objects, Background & Spatial Details ("There is / There are...")
+                    </span>
+                  </div>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'descBodyPart1',
+                    placeholder: 'There is a clear blue lake... Describe objects in the foreground, background, colors, weather, and clothing...',
+                    tag: 'div',
+                    className: 'font-sans text-[11.5px] leading-[1.6] text-slate-800 min-h-[130px] max-h-[155px] overflow-y-auto clean-scroll'
+                  })}
+                </div>
+
+                <div class="poster-footer-ribbon border border-amber-300/80 p-2.5">
+                  <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-navyDeep mb-0.5">
+                    <i class="fa-solid fa-palette text-amber-600 mr-1"></i> Descriptive Adjectives & Prepositions Bank
+                  </div>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'descVocabBank',
+                    placeholder: 'List descriptive adjectives used...',
+                    tag: 'div',
+                    className: 'text-[10.5px] font-semibold text-slate-800'
+                  })}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                <span>${escapeHtml(stu.studentName || 'Student')} • Descriptive</span>
+                <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ---------- STUDENT SUBPAGE 3: DESCRIPTIVE 3/3 (IMPRESSION & CHECKLIST) ---------- */
+        else if (sub === 3) {
+          content = `
+            <div class="h-full flex flex-col justify-between p-4 sm:p-5 paper-surface">
+              <div>
+                ${studentBanner}
+                <div class="text-center border-b-2 border-sky-200 pb-2 mb-2.5">
+                  <span class="text-[9px] font-extrabold uppercase tracking-widest text-sky-700 block">Part I • Descriptive Text (3 of 3)</span>
+                  <h3 class="font-posterDisplay text-lg font-bold text-navyDeep inline-block brush-highlight-sky mt-0.5">
+                    Atmosphere & Personal Impression
+                  </h3>
+                </div>
+
+                <div class="mb-2.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                  ${renderPhotoSlot({
+                    studentIdx: sIdx,
+                    fieldKey: 'descFeaturePhoto',
+                    heightClass: 'h-34 sm:h-36',
+                    iconClass: 'fa-panorama',
+                    title: 'Atmosphere / Overall View Photo',
+                    subtitle: 'Foto Suasana atau Kesan Keseluruhan'
+                  })}
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'descFeatureCaption',
+                    placeholder: 'Caption describing the mood or atmosphere...',
+                    tag: 'p',
+                    className: 'text-[9.5px] italic text-slate-500 mt-1 text-center'
+                  })}
+                </div>
+
+                <div class="bg-white/95 rounded-2xl p-3 border border-slate-200 shadow-sm mb-2.5">
+                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-sky-800 block mb-1">
+                    3. Overall Mood & Concluding Impression ("It looks like...")
+                  </span>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'descBodyPart2',
+                    placeholder: 'It looks like a peaceful and relaxing place... Summarize the feeling, atmosphere, and why this scene/subject is memorable...',
+                    tag: 'div',
+                    className: 'font-sans text-[11.5px] leading-[1.6] text-slate-800 min-h-[110px] max-h-[135px] overflow-y-auto clean-scroll'
+                  })}
+                </div>
+
+                <div class="rounded-2xl bg-navyDeep text-white p-2.5 shadow-sm">
+                  <p class="text-[9px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+                    <i class="fa-solid fa-clipboard-check mr-1"></i> Descriptive Writing Self-Check
+                  </p>
+                  <div class="grid grid-cols-3 gap-1.5 text-[9.5px]">
+                    <button type="button" onclick="toggleStudentChecklist(${sIdx}, 'descCheckIdent')" class="flex items-center gap-1 p-1.5 rounded-xl border text-left ${stu.descCheckIdent ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200' : 'bg-slate-800 border-slate-600 text-slate-400'}">
+                      <i class="fa-solid ${stu.descCheckIdent ? 'fa-square-check text-emerald-400' : 'fa-square'}"></i>
+                      <span>Identification</span>
+                    </button>
+                    <button type="button" onclick="toggleStudentChecklist(${sIdx}, 'descCheckAdj')" class="flex items-center gap-1 p-1.5 rounded-xl border text-left ${stu.descCheckAdj ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200' : 'bg-slate-800 border-slate-600 text-slate-400'}">
+                      <i class="fa-solid ${stu.descCheckAdj ? 'fa-square-check text-emerald-400' : 'fa-square'}"></i>
+                      <span>Adjectives</span>
+                    </button>
+                    <button type="button" onclick="toggleStudentChecklist(${sIdx}, 'descCheckTense')" class="flex items-center gap-1 p-1.5 rounded-xl border text-left ${stu.descCheckTense ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200' : 'bg-slate-800 border-slate-600 text-slate-400'}">
+                      <i class="fa-solid ${stu.descCheckTense ? 'fa-square-check text-emerald-400' : 'fa-square'}"></i>
+                      <span>Present Tense</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                <span>End of Descriptive Text</span>
+                <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ---------- STUDENT SUBPAGE 4: NARRATIVE 1/3 (ILLUSTRATED STORY POSTER LAYOUT) ---------- */
+        else if (sub === 4) {
+          content = `
+            <div class="h-full flex flex-col justify-between paper-surface relative overflow-hidden">
+              <!-- Botanical Corner Leaves -->
+              <svg class="absolute bottom-7 left-0 w-16 h-16 text-emerald-700/20 pointer-events-none z-10" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M0,100 C10,60 40,45 75,55 C55,80 30,92 0,100 Z"/>
+              </svg>
+              <svg class="absolute bottom-7 right-0 w-16 h-16 text-emerald-700/20 pointer-events-none z-10 transform scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M0,100 C10,60 40,45 75,55 C55,80 30,92 0,100 Z"/>
+              </svg>
+
+              <div class="relative">
+                <div class="px-3.5 pt-3 pb-1 relative z-20">
+                  ${studentBanner}
+                </div>
+
+                <!-- Top Story Illustration Slot -->
+                <div class="px-3.5">
+                  <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrHeroPhoto',
+                      heightClass: 'h-44 sm:h-48',
+                      iconClass: 'fa-dragon',
+                      title: `Upload ${stu.narrSubgenre} Illustration`,
+                      subtitle: 'Foto / Ilustrasi Cerita Legenda, Mitos, atau Fabel'
+                    })}
+
+                    <div class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full shadow border border-emerald-200 flex items-center gap-1.5 pointer-events-none">
+                      <span class="w-4 h-4 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[8px]">
+                        <i class="fa-solid fa-book-sparkles"></i>
+                      </span>
+                      <span class="text-[8.5px] font-extrabold text-emerald-900 tracking-tight">BWE • Narrative 1/3</span>
+                    </div>
+
+                    <div class="absolute top-2.5 right-2.5 flex items-center gap-0.5 bg-white/95 backdrop-blur-sm p-0.5 rounded-full shadow border border-slate-200">
+                      ${['Legend', 'Myth', 'Fable'].map(genre => `
+                        <button type="button" onclick="setStudentCategory(${sIdx}, 'narrSubgenre', '${genre}')"
+                          class="px-2 py-0.5 rounded-full text-[8.5px] font-bold transition ${stu.narrSubgenre === genre ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'}">
+                          ${genre}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Curved White Paper Divider Overlap -->
+                <div class="-mt-3 relative z-10 px-4">
+                  <div class="bg-white rounded-t-2xl pt-2.5 pb-1 text-center shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrTitle',
+                      placeholder: `The ${stu.narrSubgenre} Title...`,
+                      tag: 'h2',
+                      className: 'font-posterDisplay text-lg sm:text-[20px] font-bold text-navyDeep tracking-tight inline-block brush-highlight-emerald'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrHeroCaption',
+                      placeholder: 'Illustration caption introducing characters or setting...',
+                      tag: 'p',
+                      className: 'text-[9.5px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Orientation Story Body -->
+              <div class="px-5 flex-1 flex flex-col justify-center relative z-10">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700">
+                    1. Orientation — Characters, Setting & Time (Simple Past Tense)
+                  </span>
+                </div>
+                ${renderStudentEditable({
+                  studentIdx: sIdx,
+                  fieldKey: 'narrOrientation',
+                  placeholder: 'Once upon a time / Long ago... Introduce the main characters, setting, and beginning of the story...',
+                  tag: 'div',
+                  className: 'font-sans text-[11.5px] leading-[1.65] text-slate-800 text-center bg-white/80 rounded-xl p-2.5 border border-slate-100 min-h-[115px] max-h-[145px] overflow-y-auto clean-scroll'
+                })}
+              </div>
+
+              <!-- Bottom Ribbon & Footer -->
+              <div class="px-4 pb-3 pt-1 relative z-10">
+                <div class="poster-footer-ribbon py-1.5 px-3 text-center mb-1.5 border border-amber-200/70">
+                  <p class="font-posterDisplay text-[11px] font-bold text-navyDeep">${stu.narrSubgenre} Storytelling Series</p>
+                  <p class="text-[9px] font-semibold text-slate-700">Folklore & Heritage • Creative Past Tense • STKIP Al Hikmah Surabaya</p>
+                </div>
+                <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                  <span>${escapeHtml(stu.studentName || 'Student')} • Narrative</span>
+                  <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ---------- STUDENT SUBPAGE 5: NARRATIVE 2/3 (COMPLICATION & CLIMAX) ---------- */
+        else if (sub === 5) {
+          content = `
+            <div class="h-full flex flex-col justify-between p-4 sm:p-5 paper-surface">
+              <div>
+                ${studentBanner}
+                <div class="text-center border-b-2 border-emerald-200 pb-2 mb-2.5">
+                  <span class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-700 block">Part II • Narrative Text (2 of 3)</span>
+                  <h3 class="font-posterDisplay text-lg font-bold text-navyDeep inline-block brush-highlight-emerald mt-0.5">
+                    Complication, Conflict & Climax
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                  <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrConflictPhoto1',
+                      heightClass: 'h-28 sm:h-30',
+                      iconClass: 'fa-bolt',
+                      title: 'Conflict Scene 1',
+                      subtitle: 'Awal Masalah / Konflik'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrConflictCaption1',
+                      placeholder: 'Caption for rising conflict...',
+                      tag: 'p',
+                      className: 'text-[9px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                  <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    ${renderPhotoSlot({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrConflictPhoto2',
+                      heightClass: 'h-28 sm:h-30',
+                      iconClass: 'fa-fire-flame-curved',
+                      title: 'Climax Scene 2',
+                      subtitle: 'Puncak / Klimaks Cerita'
+                    })}
+                    ${renderStudentEditable({
+                      studentIdx: sIdx,
+                      fieldKey: 'narrConflictCaption2',
+                      placeholder: 'Caption for story climax...',
+                      tag: 'p',
+                      className: 'text-[9px] italic text-slate-500 mt-1 text-center'
+                    })}
+                  </div>
+                </div>
+
+                <div class="bg-white/95 rounded-2xl p-3 border border-slate-200 shadow-sm mb-2.5">
+                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-800 block mb-1">
+                    2. Complication & Climax (Rising Action)
+                  </span>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrComplication',
+                    placeholder: 'Tell what went wrong! Describe the struggle, betrayal, or challenge building up to the climax...',
+                    tag: 'div',
+                    className: 'font-sans text-[11.5px] leading-[1.6] text-slate-800 min-h-[130px] max-h-[155px] overflow-y-auto clean-scroll'
+                  })}
+                </div>
+
+                <div class="poster-footer-ribbon border border-amber-300/80 p-2.5">
+                  <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-navyDeep mb-0.5">
+                    <i class="fa-solid fa-clock-rotate-left text-emerald-700 mr-1"></i> Past Action Verbs & Time Connectives
+                  </div>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrGrammarBank',
+                    placeholder: 'List past action verbs & time connectives...',
+                    tag: 'div',
+                    className: 'text-[10.5px] font-semibold text-slate-800'
+                  })}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                <span>${escapeHtml(stu.studentName || 'Student')} • Narrative</span>
+                <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        /* ---------- STUDENT SUBPAGE 6: NARRATIVE 3/3 (RESOLUTION & MORAL VALUE) ---------- */
+        else if (sub === 6) {
+          content = `
+            <div class="h-full flex flex-col justify-between p-4 sm:p-5 paper-surface">
+              <div>
+                ${studentBanner}
+                <div class="text-center border-b-2 border-emerald-200 pb-2 mb-2.5">
+                  <span class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-700 block">Part II • Narrative Text (3 of 3)</span>
+                  <h3 class="font-posterDisplay text-lg font-bold text-navyDeep inline-block brush-highlight-emerald mt-0.5">
+                    Resolution & Moral Value
+                  </h3>
+                </div>
+
+                <div class="mb-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                  ${renderPhotoSlot({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrFinalePhoto',
+                    heightClass: 'h-30 sm:h-32',
+                    iconClass: 'fa-sun',
+                    title: 'Story Resolution / Legacy Photo',
+                    subtitle: 'Ilustrasi Akhir Cerita / Pesan Moral'
+                  })}
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrFinaleCaption',
+                    placeholder: 'Caption for the ending or lasting legacy...',
+                    tag: 'p',
+                    className: 'text-[9.5px] italic text-slate-500 mt-1 text-center'
+                  })}
+                </div>
+
+                <div class="bg-white/95 rounded-2xl p-2.5 border border-slate-200 shadow-sm mb-2">
+                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-800 block mb-1">
+                    3. Resolution (How the Conflict Ends)
+                  </span>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrResolution',
+                    placeholder: 'Explain how the conflict was resolved at the end of the story...',
+                    tag: 'div',
+                    className: 'font-sans text-[11.5px] leading-[1.6] text-slate-800 min-h-[82px] max-h-[100px] overflow-y-auto clean-scroll'
+                  })}
+                </div>
+
+                <!-- Warm Poster Ribbon for Moral Value (Amanat) -->
+                <div class="poster-footer-ribbon border border-amber-300/90 p-2.5 shadow-sm mb-2 text-center">
+                  <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-navyDeep mb-0.5">
+                    <i class="fa-solid fa-star text-amber-600 mr-1"></i> Moral Value (Amanat)
+                  </div>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'narrMoralValue',
+                    placeholder: 'Write the moral wisdom readers can learn from this story...',
+                    tag: 'div',
+                    className: 'font-sans italic text-[11px] font-bold text-slate-900 min-h-[32px]'
+                  })}
+                </div>
+
+                <div class="rounded-xl bg-slate-100 border border-slate-200 px-2.5 py-1.5">
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 block">
+                    Lecturer / Peer Appreciation Note
+                  </span>
+                  ${renderStudentEditable({
+                    studentIdx: sIdx,
+                    fieldKey: 'peerOrLecturerNote',
+                    placeholder: 'Optional feedback note from lecturer or classmate...',
+                    tag: 'div',
+                    className: 'text-[10px] italic text-slate-700 min-h-[20px]'
+                  })}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[9.5px] text-slate-400 border-t border-slate-200 pt-1">
+                <span>Completed Portfolio: ${escapeHtml(stu.studentName || 'Student')}</span>
+                <span class="font-bold text-slate-600">Page ${pageNum} of ${totalPages}</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="a4-page paper-surface ${spineClass} shadow-inner select-text" data-page="${pageNum}">
+          ${content}
+          ${cornerCurl}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. SPREAD ENGINE & REALISTIC 3D PAGE-TURNING ANIMATION
+     *************************************************************************/
+    function getMaxIndex() {
+      return isMobileSingleView ? getTotalPages() - 1 : buildDualSpreads().length - 1;
+    }
+
+    function getPageSizingStyle() {
+      const vhAvailable = window.innerHeight - (currentMode === 'edit' ? 168 : 138);
+      const maxH = Math.max(460, Math.min(730, vhAvailable));
+      const pageW = Math.round(maxH * (210 / 297));
+      return { pageW, maxH };
+    }
+
+    function renderCurrentView(animDirection = null) {
+      const container = document.getElementById('book-spread-container');
+      const { pageW } = getPageSizingStyle();
+      const totalPages = getTotalPages();
+
+      if (isMobileSingleView) {
+        if (currentSpreadIndex >= totalPages) currentSpreadIndex = totalPages - 1;
+        const pageNum = currentSpreadIndex + 1;
+        const singleW = Math.min(window.innerWidth - 24, pageW);
+        container.style.width = `${singleW}px`;
+        container.innerHTML = generatePageHTML(pageNum, 'single');
+        container.className = 'relative flex items-stretch justify-center rounded-md shadow-2xl overflow-hidden';
+
+        if (animDirection === 'next') {
+          container.classList.remove('animate-single-next', 'animate-single-prev');
+          void container.offsetWidth;
+          container.classList.add('animate-single-next');
+        } else if (animDirection === 'prev') {
+          container.classList.remove('animate-single-next', 'animate-single-prev');
+          void container.offsetWidth;
+          container.classList.add('animate-single-prev');
+        }
+      } else {
+        const spreads = buildDualSpreads();
+        if (currentSpreadIndex >= spreads.length) currentSpreadIndex = spreads.length - 1;
+        const [leftPage, rightPage] = spreads[currentSpreadIndex];
+        const isSingleCover = (leftPage === null || rightPage === null);
+
+        if (isSingleCover) {
+          const activePage = rightPage || leftPage;
+          container.style.width = `${pageW}px`;
+          container.className = 'relative flex items-stretch justify-center rounded-md book-stack-shadow overflow-hidden transition-all duration-300';
+          container.innerHTML = generatePageHTML(activePage, rightPage ? 'right' : 'left');
+        } else {
+          container.style.width = `${pageW * 2}px`;
+          container.className = 'relative flex items-stretch justify-center rounded-md book-stack-shadow overflow-hidden transition-all duration-300';
+          container.innerHTML = `
+            <div style="width:${pageW}px">${generatePageHTML(leftPage, 'left')}</div>
+            <div style="width:${pageW}px">${generatePageHTML(rightPage, 'right')}</div>
+          `;
+        }
+      }
+
+      updateNavigationUI();
+      updateGlobalStatsUI();
+      syncStudentDropdownAndHeader();
+    }
+
+    function animateDualFlip(direction, targetSpreadIdx) {
+      if (isFlipping) return;
+      isFlipping = true;
+      playPaperFlipSound();
+
+      const container = document.getElementById('book-spread-container');
+      const { pageW } = getPageSizingStyle();
+      const spreads = buildDualSpreads();
+      const [currLeft, currRight] = spreads[currentSpreadIndex];
+      const [nextLeft, nextRight] = spreads[targetSpreadIdx];
+
+      if (currLeft === null || currRight === null || nextLeft === null || nextRight === null) {
+        container.style.transition = 'transform 0.35s ease, opacity 0.25s ease';
+        container.style.transform = direction === 'next' ? 'rotateY(-18deg) scale(0.96)' : 'rotateY(18deg) scale(0.96)';
+        container.style.opacity = '0.65';
+
+        setTimeout(() => {
+          currentSpreadIndex = targetSpreadIdx;
+          renderCurrentView();
+          container.style.transform = direction === 'next' ? 'rotateY(18deg) scale(0.96)' : 'rotateY(-18deg) scale(0.96)';
+          requestAnimationFrame(() => {
+            container.style.transform = 'rotateY(0deg) scale(1)';
+            container.style.opacity = '1';
+            setTimeout(() => {
+              container.style.transition = '';
+              isFlipping = false;
+            }, 320);
+          });
+        }, 240);
+        return;
+      }
+
+      const sheet = document.createElement('div');
+      sheet.className = 'flip-sheet';
+      sheet.style.width = `${pageW}px`;
+
+      if (direction === 'next') {
+        sheet.style.right = '0';
+        sheet.style.transformOrigin = 'left center';
+        sheet.innerHTML = `
+          <div class="flip-face shadow-2xl">${generatePageHTML(currRight, 'right')}</div>
+          <div class="flip-face flip-face-back shadow-2xl">${generatePageHTML(nextLeft, 'left')}</div>
+        `;
+        container.innerHTML = `
+          <div style="width:${pageW}px">${generatePageHTML(currLeft, 'left')}</div>
+          <div style="width:${pageW}px">${generatePageHTML(nextRight, 'right')}</div>
+        `;
+        container.appendChild(sheet);
+
+        requestAnimationFrame(() => {
+          sheet.style.transform = 'rotateY(-180deg)';
+        });
+      } else {
+        sheet.style.left = '0';
+        sheet.style.transformOrigin = 'right center';
+        sheet.innerHTML = `
+          <div class="flip-face shadow-2xl">${generatePageHTML(currLeft, 'left')}</div>
+          <div class="flip-face flip-face-back shadow-2xl">${generatePageHTML(nextRight, 'right')}</div>
+        `;
+        container.innerHTML = `
+          <div style="width:${pageW}px">${generatePageHTML(nextLeft, 'left')}</div>
+          <div style="width:${pageW}px">${generatePageHTML(currRight, 'right')}</div>
+        `;
+        container.appendChild(sheet);
+
+        requestAnimationFrame(() => {
+          sheet.style.transform = 'rotateY(180deg)';
+        });
+      }
+
+      setTimeout(() => {
+        currentSpreadIndex = targetSpreadIdx;
+        isFlipping = false;
+        renderCurrentView();
+      }, 840);
+    }
+
+    function nextPage() {
+      const maxIdx = getMaxIndex();
+      if (currentSpreadIndex >= maxIdx || isFlipping) return;
+
+      if (isMobileSingleView) {
+        playPaperFlipSound();
+        currentSpreadIndex++;
+        renderCurrentView('next');
+      } else {
+        animateDualFlip('next', currentSpreadIndex + 1);
+      }
+    }
+
+    function prevPage() {
+      if (currentSpreadIndex <= 0 || isFlipping) return;
+
+      if (isMobileSingleView) {
+        playPaperFlipSound();
+        currentSpreadIndex--;
+        renderCurrentView('prev');
+      } else {
+        animateDualFlip('prev', currentSpreadIndex - 1);
+      }
+    }
+
+    function jumpToPage(pageNum) {
+      if (isFlipping) return;
+      const total = getTotalPages();
+      const target = Math.max(1, Math.min(total, pageNum));
+      playPaperFlipSound();
+
+      if (isMobileSingleView) {
+        currentSpreadIndex = target - 1;
+      } else {
+        const spreads = buildDualSpreads();
+        const spreadIdx = spreads.findIndex(pair => pair.includes(target));
+        if (spreadIdx !== -1) currentSpreadIndex = spreadIdx;
+      }
+      renderCurrentView();
+    }
+
+    function handleQuickJumpStudent(val) {
+      if (!val) return;
+      jumpToPage(parseInt(val, 10));
+    }
+
+    /*************************************************************************
+     * 9. NAVIGATION UI, CHAPTER PILLS & STATS SYNC
+     *************************************************************************/
+    function updateNavigationUI() {
+      const maxIdx = getMaxIndex();
+      const totalPages = getTotalPages();
+      const isFirst = currentSpreadIndex === 0;
+      const isLast = currentSpreadIndex === maxIdx;
+
+      ['side-prev-btn', 'footer-prev-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isFirst;
+      });
+      ['side-next-btn', 'footer-next-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isLast;
+      });
+
+      const indicator = document.getElementById('page-indicator');
+      let activePages = [];
+
+      if (isMobileSingleView) {
+        const p = currentSpreadIndex + 1;
+        activePages = [p];
+        indicator.textContent = `Page ${p} of ${totalPages}`;
+      } else {
+        const spreads = buildDualSpreads();
+        const [l, r] = spreads[currentSpreadIndex];
+        if (l && r) {
+          activePages = [l, r];
+          indicator.textContent = `Pages ${l}–${r} of ${totalPages}`;
+        } else if (r === 1) {
+          activePages = [1];
+          indicator.textContent = `Front Cover (1 / ${totalPages})`;
+        } else if (l === totalPages) {
+          activePages = [totalPages];
+          indicator.textContent = `Back Cover (${totalPages} / ${totalPages})`;
+        }
+      }
+
+      // Render Smart Scrubber Pills: Cover, TOC, Each Student's 6-Page Chapter, Back Cover
+      const thumbBar = document.getElementById('thumbnail-bar');
+      const pills = [];
+
+      pills.push(`
+        <button onclick="jumpToPage(1)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 ${activePages.includes(1) ? 'bg-amber-600 text-white border-amber-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+          Cover
+        </button>
+      `);
+
+      pills.push(`
+        <button onclick="jumpToPage(2)" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 ${activePages.includes(2) ? 'bg-amber-600 text-white border-amber-400' : 'bg-slate-800 text-amber-200 border-slate-700 hover:bg-slate-700'}">
+          2. TOC
+        </button>
+      `);
+
+      bookData.students.forEach((stu, idx) => {
+        const startP = 3 + idx * 6;
+        const endP = startP + 5;
+        const isStuActive = activePages.some(p => p >= startP && p <= endP);
+        const shortName = (stu.studentName.trim().split(' ')[0]) || `Student ${idx + 1}`;
+        pills.push(`
+          <button onclick="jumpToPage(${startP})" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 ${isStuActive ? 'bg-indigo-600 text-white border-indigo-400 shadow-sm' : 'bg-slate-800/90 text-indigo-200 border-indigo-900/60 hover:bg-slate-700'}">
+            ${idx + 1}. ${escapeHtml(shortName)} (p.${startP}–${endP})
+          </button>
+        `);
+      });
+
+      pills.push(`
+        <button onclick="jumpToPage(${totalPages})" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition shrink-0 ${activePages.includes(totalPages) ? 'bg-amber-600 text-white border-amber-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+          Back (${totalPages})
+        </button>
+      `);
+
+      thumbBar.innerHTML = pills.join('');
+    }
+
+    function updateGlobalStatsUI() {
+      const stats = getClassStats();
+      const fStu = document.getElementById('footer-student-count');
+      const fPag = document.getElementById('footer-total-pages');
+      const fWrd = document.getElementById('footer-total-words');
+      const hSum = document.getElementById('header-roster-summary');
+      const rPill = document.getElementById('roster-count-pill');
+
+      if (fStu) fStu.textContent = stats.studentCount;
+      if (fPag) fPag.textContent = stats.totalPages;
+      if (fWrd) fWrd.textContent = stats.totalWords;
+      if (hSum) hSum.textContent = `${stats.studentCount} Students (${stats.totalPages} Pages)`;
+      if (rPill) rPill.textContent = stats.studentCount;
+    }
+
+    function syncStudentDropdownAndHeader() {
+      const select = document.getElementById('student-quick-jump');
+      if (!select) return;
+
+      const options = [`<option value="2">📑 Daftar Isi (Table of Contents)</option>`];
+      bookData.students.forEach((stu, idx) => {
+        const startP = 3 + idx * 6;
+        const label = stu.studentName.trim() || `Student #${idx + 1} (Kosong)`;
+        options.push(`<option value="${startP}">👤 ${idx + 1}. ${escapeHtml(label)} (Hal. ${startP}–${startP + 5})</option>`);
+      });
+      select.innerHTML = options.join('');
+      updateGlobalStatsUI();
+    }
+
+    /*************************************************************************
+     * 10. STUDENT ROSTER MANAGEMENT & COLLABORATIVE JSON MERGE
+     *************************************************************************/
+    function openRosterModal() {
+      renderRosterModalList();
+      const modal = document.getElementById('roster-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRosterModal() {
+      const modal = document.getElementById('roster-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderRosterModalList() {
+      const container = document.getElementById('roster-list-container');
+      container.innerHTML = bookData.students.map((stu, idx) => {
+        const startP = 3 + idx * 6;
+        const endP = startP + 5;
+        const st = getStudentStats(stu);
+        const nameDisplay = stu.studentName.trim() || `Mahasiswa #${idx + 1} (Belum diisi nama)`;
+
+        return `
+          <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                ${stu.studentPhoto ? `<img src="${stu.studentPhoto}" class="w-full h-full object-cover" />` : `<span>${idx + 1}</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(nameDisplay)}</h4>
+                  ${stu.studentNim ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(stu.studentNim)}</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Halaman <strong>${startP}–${endP}</strong> • ${st.totalWords} kata • ${st.photos}/9 foto
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+              <button onclick="closeRosterModal(); jumpToPage(${startP});" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold transition">
+                Buka Hal. ${startP}
+              </button>
+              <button onclick="closeRosterModal(); exportStudentPDF(${idx});" title="Unduh 6 halaman mahasiswa ini (PDF / Cetak)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition">
+                <i class="fa-solid fa-download"></i> Unduh
+              </button>
+              ${idx > 0 ? `
+                <button onclick="moveStudent(${idx}, -1)" title="Geser ke atas" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>` : ''}
+              ${idx < bookData.students.length - 1 ? `
+                <button onclick="moveStudent(${idx}, 1)" title="Geser ke bawah" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>` : ''}
+              ${bookData.students.length > 1 ? `
+                <button onclick="deleteStudent(${idx})" title="Hapus mahasiswa" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs">
+                  <i class="fa-solid fa-trash"></i>
+                </button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addNewStudentFromForm() {
+      const nameInput = document.getElementById('new-student-name');
+      const nimInput = document.getElementById('new-student-nim');
+      const name = nameInput.value.trim();
+      const nim = nimInput.value.trim();
+
+      const newStu = createBlankStudent(name, nim);
+      bookData.students.push(newStu);
+      nameInput.value = '';
+      nimInput.value = '';
+
+      triggerAutoSave();
+      renderRosterModalList();
+      renderCurrentView();
+      const newStartPage = 3 + (bookData.students.length - 1) * 6;
+      showToast(`Mahasiswa ditambahkan! Membuka Halaman ${newStartPage}...`);
+    }
+
+    function moveStudent(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= bookData.students.length) return;
+      const temp = bookData.students[idx];
+      bookData.students[idx] = bookData.students[target];
+      bookData.students[target] = temp;
+      triggerAutoSave();
+      renderRosterModalList();
+      renderCurrentView();
+    }
+
+    function deleteStudent(idx) {
+      if (bookData.students.length <= 1) return;
+      bookData.students.splice(idx, 1);
+      triggerAutoSave();
+      renderRosterModalList();
+      renderCurrentView();
+      showToast('Mahasiswa dihapus dari antologi kelas.');
+    }
+
+    function exportStudentPDF(studentIdx) {
+      const stu = bookData.students[studentIdx];
+      if (!stu) return;
+      const printContainer = document.getElementById('print-all-pages');
+      const prevMode = currentMode;
+      currentMode = 'preview';
+
+      const startP = 3 + (studentIdx * 6);
+      let studentPagesHtml = '';
+      for (let p = startP; p < startP + 6; p++) {
+        studentPagesHtml += `<div class="print-page-wrapper">${generatePageHTML(p, 'single')}</div>`;
+      }
+      printContainer.innerHTML = studentPagesHtml;
+
+      currentMode = prevMode;
+      const studentLabel = stu.studentName.trim() || `Mahasiswa #${studentIdx + 1}`;
+      showToast(`Menyiapkan 6 halaman A4 milik ${studentLabel} untuk diunduh / dicetak...`);
+      setTimeout(() => {
+        window.print();
+      }, 350);
+    }
+
+    function confirmClearAllToFreshClass() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeClearAllToFreshClass() {
+      bookData = {
+        ...SAMPLE_CLASS_ANTHOLOGY,
+        students: [createBlankStudent("Mahasiswa 1", "")]
+      };
+      currentSpreadIndex = 0;
+      localStorage.removeItem(STORAGE_KEY);
+      triggerAutoSave();
+      closeResetModal();
+      closeRosterModal();
+      renderCurrentView();
+      showToast('Flipbook kelas dikosongkan & siap diisi mahasiswa!');
+    }
+
+    /*************************************************************************
+     * 11. PUBLISH STANDALONE HTML FLIPBOOK & PRINT COMPLETE A4 BOOK
+     *************************************************************************/
+    function publishStandaloneHTML() {
+      showToast('Menyiapkan file Flipbook Publikasi (.html)...');
+      try {
+        // Clone current HTML document and inject embedded read-only anthology data
+        const serializedData = JSON.stringify(bookData).replace(/<\/script>/gi, '<\\/script>');
+        let fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        const injectionScript = `<script>window.__PUBLISHED_ANTHOLOGY_DATA__ = ${serializedData};<\/script>\n</head>`;
+        fullSource = fullSource.replace('</head>', injectionScript);
+
+        const blob = new Blob([fullSource], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Basic-Written-English-Class-Flipbook.html';
+        a.click();
+        URL.revokeObjectURL(url);
+
+        showToast('File Flipbook (.html) berhasil diunduh & siap dibagikan!');
+      } catch (err) {
+        showToast('Gagal mengunduh file flipbook.', 'error');
+      }
+    }
+
+    function exportToPDF() {
+      const printContainer = document.getElementById('print-all-pages');
+      const prevMode = currentMode;
+      currentMode = 'preview';
+
+      const totalPages = getTotalPages();
+      let allPagesHtml = '';
+      for (let p = 1; p <= totalPages; p++) {
+        allPagesHtml += `<div class="print-page-wrapper">${generatePageHTML(p, 'single')}</div>`;
+      }
+      printContainer.innerHTML = allPagesHtml;
+
+      currentMode = prevMode;
+      showToast(`Menyiapkan ${totalPages} halaman A4 untuk dicetak / disimpan ke PDF...`);
+      setTimeout(() => {
+        window.print();
+      }, 350);
+    }
+
+    /*************************************************************************
+     * 12. MODES, ZOOM, FULLSCREEN & KEYBOARD / SWIPE LISTENERS
+     *************************************************************************/
+    function setMode(mode) {
+      if (IS_STANDALONE_PUBLISHED && mode === 'edit') return;
+      currentMode = mode;
+      const body = document.getElementById('app-body');
+      const btnEdit = document.getElementById('btn-mode-edit');
+      const btnPreview = document.getElementById('btn-mode-preview');
+
+      if (mode === 'edit') {
+        body.classList.remove('preview-mode');
+        body.classList.add('edit-mode');
+        if (btnEdit) btnEdit.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-600 text-white shadow';
+        if (btnPreview) btnPreview.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white';
+      } else {
+        body.classList.remove('edit-mode');
+        body.classList.add('preview-mode');
+        if (btnPreview) btnPreview.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-emerald-600 text-white shadow';
+        if (btnEdit) btnEdit.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white';
+      }
+      renderCurrentView();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement?.tagName;
+      const isEditingText = document.activeElement?.isContentEditable || activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+      if (isEditingText) return;
+
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    let touchStartX = 0;
+    document.getElementById('book-viewport').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById('book-viewport').addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      const wasMobile = isMobileSingleView;
+      isMobileSingleView = window.innerWidth < 860;
+      if (wasMobile !== isMobileSingleView) {
+        currentSpreadIndex = 0;
+      }
+      renderCurrentView();
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-amber-100 border border-amber-500/40';
+      toast.className = `px-3.5 py-2 rounded-xl text-xs font-medium shadow-xl flex items-center gap-2 transition-all duration-300 ${bg}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-amber-400'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 13. INITIALIZE APPLICATION ON LOAD
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      if (IS_STANDALONE_PUBLISHED) {
+        // Lock into clean Published Reader Mode for standalone exported file
+        const modeGroup = document.getElementById('mode-toggle-group');
+        const saveBadge = document.getElementById('save-badge');
+        if (modeGroup) modeGroup.style.display = 'none';
+        if (saveBadge) saveBadge.innerHTML = '<i class="fa-solid fa-book-open"></i> Published Edition';
+        setMode('preview');
+      } else {
+        renderCurrentView();
+      }
+    });
+  </script>
+
+</body></html>
